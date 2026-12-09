@@ -62,7 +62,7 @@ export default function HomePage() {
         <span aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-48 bg-linear-to-t from-ink to-transparent" />
         <Orbits className="-top-24 -right-56 -z-10 size-[58rem] opacity-70" />
 
-        <div className="container-page grid min-h-[calc(100svh-5rem)] items-center gap-12 py-16 lg:grid-cols-[1.25fr_1fr] lg:py-24">
+        <div className="container-page grid min-h-[calc(100svh-4rem)] items-center gap-12 py-16 lg:min-h-[calc(100svh-5rem)] lg:grid-cols-[1.25fr_1fr] lg:py-24">
           <div className="animate-rise">
             <p className="flex items-center gap-4 text-[0.72rem] font-semibold tracking-[0.3em] text-mist uppercase">
               <span className="h-px w-10 bg-mist/70" aria-hidden="true" />
@@ -158,7 +158,7 @@ export default function HomePage() {
                     const Icon = offerIcons[offer.slug];
                     return (
                       <li key={ref}>
-                        <Link href={offerPath(offer)} className="inline-flex min-h-10 items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 text-sm font-medium backdrop-blur-md transition-colors hover:border-white/60 hover:bg-white/20">
+                        <Link href={offerPath(offer)} className="inline-flex min-h-10 items-center gap-2 rounded-full border border-white/20 bg-white/15 px-4 text-sm font-medium transition-colors hover:border-white/60 hover:bg-white/20 lg:bg-white/10 lg:backdrop-blur-md">
                           {Icon && <Icon className="size-4" strokeWidth={1.7} aria-hidden="true" />}
                           {offer.name}
                         </Link>

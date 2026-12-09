@@ -3,11 +3,11 @@ import Link from 'next/link';
 import { actions } from '@/content/navigation';
 import { site } from '@/content/site';
 
-/** Barre fixe en bas d'écran sur mobile : appeler, être rappelé, simuler. */
+/** Barre fixe en bas d'écran sur mobile : appeler, être rappelé, simuler. Fond uni, sans flou : Firefox pour Android la fait sinon clignoter. */
 export function MobileActionBar() {
   const item = 'flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-2xl text-[0.7rem] font-semibold';
   return (
-    <div className="fixed inset-x-3 bottom-3 z-30 grid grid-cols-3 gap-1.5 rounded-3xl border border-line bg-paper/90 p-1.5 shadow-lift backdrop-blur-xl lg:hidden">
+    <div className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 grid transform-gpu grid-cols-3 gap-1.5 rounded-3xl border border-line bg-paper p-1.5 shadow-lift lg:hidden">
       <a href={`tel:${site.phone.e164}`} className={`${item} text-ink`}>
         <Phone className="size-4.5" strokeWidth={1.8} aria-hidden="true" />
         Appeler

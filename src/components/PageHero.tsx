@@ -26,7 +26,7 @@ export function PageHero({ crumbs, eyebrow, title, intro, photo, icon: Icon, chi
           {(eyebrow || Icon) && (
             <p className="mb-5 flex items-center gap-3 text-xs font-semibold tracking-[0.26em] text-mist uppercase">
               {Icon && (
-                <span className="grid size-10 place-items-center rounded-xl border border-white/15 bg-white/10 text-white backdrop-blur-sm">
+                <span className="grid size-10 place-items-center rounded-xl border border-white/15 bg-white/10 text-white lg:backdrop-blur-sm">
                   <Icon className="size-5" strokeWidth={1.6} aria-hidden="true" />
                 </span>
               )}
@@ -43,7 +43,7 @@ export function PageHero({ crumbs, eyebrow, title, intro, photo, icon: Icon, chi
               <Photo photo={photo} sizes="(min-width: 1024px) 45vw, 100vw" priority />
               <span aria-hidden="true" className="absolute inset-0 bg-linear-to-tr from-ink/50 via-transparent to-transparent" />
             </div>
-            <span aria-hidden="true" className="absolute -bottom-5 -left-5 size-24 rounded-3xl border border-white/15 bg-white/5 backdrop-blur-md" />
+            <span aria-hidden="true" className="absolute -bottom-5 -left-5 size-24 rounded-3xl border border-white/15 bg-white/5 lg:backdrop-blur-md" />
           </div>
         )}
       </div>

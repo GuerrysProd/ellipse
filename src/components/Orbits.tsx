@@ -1,4 +1,7 @@
-/** Motif décoratif : des ellipses en rotation lente, en écho au logo. À placer dans un conteneur positionné. */
+/**
+ * Motif décoratif : des ellipses en rotation lente, en écho au logo. À placer dans un conteneur positionné.
+ * Immobiles sous 1024 px : sur téléphone, l'animation continue fait saccader Firefox pour Android.
+ */
 export function Orbits({ className = '' }: { className?: string }) {
   return (
     <div aria-hidden="true" className={`pointer-events-none absolute ${className}`}>
@@ -10,20 +13,20 @@ export function Orbits({ className = '' }: { className?: string }) {
             <stop offset="1" stopColor="#8395a1" stopOpacity="0" />
           </linearGradient>
         </defs>
-        <g className="animate-orbit" style={{ transformOrigin: '300px 300px' }}>
+        <g className="lg:animate-orbit" style={{ transformOrigin: '300px 300px' }}>
           <g transform="rotate(-28 300 300)">
             <path id="orbit-path" d="M 20,300 a 280,150 0 1,0 560,0 a 280,150 0 1,0 -560,0" fill="none" stroke="url(#orbit-stroke)" strokeWidth="1.2" />
-            <circle r="4" fill="#d6d8db" className="motion-reduce:hidden">
+            <circle r="4" fill="#d6d8db" className="motion-reduce:hidden max-lg:hidden">
               <animateMotion dur="22s" repeatCount="indefinite">
                 <mpath href="#orbit-path" />
               </animateMotion>
             </circle>
           </g>
         </g>
-        <g className="animate-orbit-reverse" style={{ transformOrigin: '300px 300px' }}>
+        <g className="lg:animate-orbit-reverse" style={{ transformOrigin: '300px 300px' }}>
           <ellipse cx="300" cy="300" rx="230" ry="110" fill="none" stroke="url(#orbit-stroke)" strokeWidth="1" transform="rotate(34 300 300)" />
         </g>
-        <g className="animate-orbit" style={{ transformOrigin: '300px 300px', animationDuration: '140s' }}>
+        <g className="lg:animate-orbit" style={{ transformOrigin: '300px 300px', animationDuration: '140s' }}>
           <ellipse cx="300" cy="300" rx="295" ry="205" fill="none" stroke="url(#orbit-stroke)" strokeWidth="0.8" transform="rotate(8 300 300)" />
         </g>
       </svg>

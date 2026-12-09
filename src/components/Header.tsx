@@ -78,8 +78,9 @@ export function Header() {
   const elevated = scrolled || Boolean(active) || mobileOpen;
 
   return (
-    <header ref={headerRef} className={`sticky top-0 z-40 border-b transition-all duration-300 ${elevated ? 'border-line bg-paper/95 shadow-soft backdrop-blur-xl' : 'border-transparent bg-paper/80 backdrop-blur-xl'}`}>
-      <div className={`container-page flex items-center justify-between gap-4 transition-all duration-300 ${scrolled ? 'min-h-16' : 'min-h-20'}`}>
+    // Sur mobile, ni flou ni changement de hauteur au défilement : Firefox pour Android les rend en saccadant.
+    <header ref={headerRef} className={`sticky top-0 z-40 border-b transition-[background-color,border-color,box-shadow] duration-300 lg:backdrop-blur-xl ${elevated ? 'border-line bg-paper shadow-soft lg:bg-paper/95' : 'border-transparent bg-paper lg:bg-paper/80'}`}>
+      <div className={`container-page flex items-center justify-between gap-4 lg:transition-all lg:duration-300 ${scrolled ? 'min-h-16' : 'min-h-16 lg:min-h-20'}`}>
         <Logo />
 
         <nav aria-label="Navigation principale" className="hidden lg:block">
