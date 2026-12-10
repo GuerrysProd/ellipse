@@ -16,8 +16,14 @@ export const legalPages: ContentPage[] = [
     sections: [
       {
         heading: 'Éditeur du site',
-        list: [`${site.legalName}, ${site.legal.form}`, `SIRET ${site.legal.siret}`, site.legal.rcs, `Téléphone : ${site.phone.display}`, `E-mail : ${site.email}`],
-        todo: 'Adresse du siège social à indiquer.',
+        list: [
+          `${site.legalName}, ${site.legal.form}`,
+          `Siège social : ${site.legal.headOffice}`,
+          `SIRET ${site.legal.siret}`,
+          site.legal.rcs,
+          `Téléphone : ${site.phone.display}`,
+          `E-mail : ${site.email}`,
+        ],
       },
       { heading: 'Directeur de la publication', paragraphs: [site.legal.publisher] },
       {

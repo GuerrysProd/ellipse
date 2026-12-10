@@ -126,7 +126,7 @@ export function Footer() {
           ))}
         </ul>
         <p>
-          {site.legalName}, {site.legal.form}. SIRET {site.legal.siret}, {site.legal.rcs}. Immatriculé à l'ORIAS sous le n° {site.legal.orias} en qualité de {site.legal.oriasCategory} (
+          {site.legalName}, {site.legal.form}, siège social {site.legal.headOffice}. SIRET {site.legal.siret}, {site.legal.rcs}. Immatriculé à l'ORIAS sous le n° {site.legal.orias} en qualité de {site.legal.oriasCategory} (
           <a className="underline underline-offset-2 hover:text-white" href="https://www.orias.fr" rel="noopener">
             www.orias.fr
           </a>

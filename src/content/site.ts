@@ -30,7 +30,10 @@ export const site = {
   areaServed: ['Saône-et-Loire', "Côte-d'Or", 'Jura', 'Ain'],
 
   legal: {
-    form: 'SASU au capital de 1 000 €',
+    // Forme, capital et siège vérifiés au registre national des entreprises le 9 décembre 2026.
+    form: 'SARL au capital de 1 000 €',
+    // Siège statutaire, pour les mentions légales. Distinct de `address`, l'adresse d'accueil publiée dans les données structurées.
+    headOffice: '1 rue de la Mare Vincent, 71590 Gergy',
     siret: '927 775 502 00010',
     rcs: '927 775 502 R.C.S. Chalon-sur-Saône',
     orias: '24005501',
