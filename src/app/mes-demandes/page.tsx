@@ -1,9 +1,11 @@
 import { Mail, Phone } from 'lucide-react';
 import type { Metadata } from 'next';
+import { isCalendlyConfigured } from '@/lib/server/calendly';
 import { details, KINDS } from '@/lib/server/describe';
 import { currentUser } from '@/lib/server/session';
 import { isDatabaseConfigured, listDemandes, STAGES, type Demande } from '@/lib/server/supabase';
 import { changeStage, signIn, signOut } from './actions';
+import { Appointments } from './Appointments';
 
 export const metadata: Metadata = { title: 'Mes demandes', robots: { index: false, follow: false } };
 export const dynamic = 'force-dynamic';
@@ -120,7 +122,9 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ e
           </button>
         </form>
       </div>
-      <ul className="mt-8 grid gap-4">
+      {isCalendlyConfigured() && <Appointments />}
+      <h2 className="mt-10 text-2xl">Demandes reçues</h2>
+      <ul className="mt-4 grid gap-4">
         {demandes.map((demande) => (
           <Card key={demande.id} demande={demande} />
         ))}

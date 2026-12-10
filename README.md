@@ -28,7 +28,7 @@ Tous les formulaires (rappel, contact, audit) et les 16 simulateurs passent par 
 4. **Hostinger :** renseigner les variables de `.env.example` (`SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `CRM_ALLOWED_EMAILS`, `SMTP_*`, `LEAD_NOTIFY_TO`), supprimer `LEAD_DEMO_MODE`, redéployer.
 5. **Essai :** envoyer une demande de rappel, un message et une simulation ; vérifier l'e-mail et la page `/mes-demandes`. Si la demande apparaît sur la page mais qu'aucun e-mail n'arrive, vérifier le mot de passe de la boîte, puis les journaux du site (l'hébergeur peut bloquer l'envoi SMTP : passer alors par une API d'e-mail).
 
-Les rendez-vous pris sur l'agenda restent dans Calendly.
+**Rendez-vous :** avec `CALENDLY_TOKEN` (jeton personnel Calendly, droits `scheduled_events:read` et `users:read`), `/mes-demandes` affiche les rendez-vous à venir, lus en direct dans Calendly sans être copiés dans la base.
 
 ## Les 105 pages
 
