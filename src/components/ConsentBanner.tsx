@@ -2,12 +2,14 @@
 
 import { Cookie } from 'lucide-react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { onConsentSettingsRequest, openConsentSettings, saveConsent, useConsent } from '@/lib/consent';
 
 /** Bandeau de consentement : accepter et refuser sont aussi simples l'un que l'autre, comme le demande la CNIL. */
 export function ConsentBanner() {
   const consent = useConsent();
+  const pathname = usePathname();
   const [reopened, setReopened] = useState(false);
   const [details, setDetails] = useState(false);
   // Rien n'est coché d'avance : le consentement doit venir d'un geste de l'internaute.
@@ -29,6 +31,8 @@ export function ConsentBanner() {
     }
   }, [consent]);
 
+  // Pas de bandeau sur l'espace privé du cabinet : il n'affiche ni agenda ni mesure à accepter, et gênerait sur téléphone.
+  if (pathname.startsWith('/mes-demandes') && !reopened) return null;
   if (consent === undefined || (consent && !reopened)) return null;
 
   const choose = (choice: { agenda: boolean; mesure: boolean }) => {

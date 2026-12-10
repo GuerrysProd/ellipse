@@ -18,6 +18,18 @@ npm run build
 
 Stack : Next.js 16 (App Router, pages générées statiquement), React 19, TypeScript, Tailwind CSS v4, icônes Lucide. Déploiement prévu sur Vercel.
 
+## Brancher les demandes
+
+Tous les formulaires (rappel, contact, audit) et les 16 simulateurs passent par `/api/lead` : un seul branchement les rend tous fonctionnels. Chaque demande est enregistrée dans Supabase, envoyée par e-mail au cabinet, et visible sur `/mes-demandes`.
+
+1. **Supabase :** créer un projet réservé au cabinet, région **Paris (eu-west-3)**. Dans l'éditeur SQL, exécuter `supabase/migrations/20261210000000_demandes.sql`.
+2. **Comptes :** dans Authentication, désactiver les inscriptions publiques, puis ajouter un utilisateur (e-mail et mot de passe) par personne autorisée.
+3. **Messagerie :** choisir la boîte qui envoie et relever ses réglages SMTP (boîte Hostinger : `smtp.hostinger.com`, port 465, mot de passe de la boîte).
+4. **Hostinger :** renseigner les variables de `.env.example` (`SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `CRM_ALLOWED_EMAILS`, `SMTP_*`, `LEAD_NOTIFY_TO`), supprimer `LEAD_DEMO_MODE`, redéployer.
+5. **Essai :** envoyer une demande de rappel, un message et une simulation ; vérifier l'e-mail et la page `/mes-demandes`. Si la demande apparaît sur la page mais qu'aucun e-mail n'arrive, vérifier le mot de passe de la boîte, puis les journaux du site (l'hébergeur peut bloquer l'envoi SMTP : passer alors par une API d'e-mail).
+
+Les rendez-vous pris sur l'agenda restent dans Calendly.
+
 ## Les 105 pages
 
 | Rubrique | Adresse | Pages |
@@ -81,7 +93,7 @@ Les gabarits sont dans `src/components/templates/` et dans les routes de `src/ap
 
 **Formulaire de rappel** : prénom, nom, téléphone, créneau facultatif. Présent sur la quasi-totalité des pages.
 
-**Demandes** : tous les formulaires envoient vers `/api/lead`, qui valide, écarte les robots (champ piège, délai minimal) et transmet à `LEAD_WEBHOOK_URL`. Sans webhook, la route accepte en développement et répond 503 en production : le visiteur voit alors un message d'échec avec le numéro du cabinet, aucune demande n'est perdue en silence. Sur une préversion, `LEAD_DEMO_MODE=true` lève ce refus : la demande est acceptée sans être transmise, le simulateur affiche son résultat calculé sur les réponses saisies, et un encadré « Mode démonstration » le signale. Ce réglage n'a aucun effet dès qu'un webhook est renseigné.
+**Demandes** : tous les formulaires et simulateurs envoient vers `/api/lead`, qui valide, écarte les robots (champ piège, délai minimal), puis enregistre dans Supabase, envoie l'e-mail au cabinet et, s'il est renseigné, appelle le webhook. Un seul canal réussi suffit ; si tous échouent, le visiteur voit le numéro du cabinet. Sans aucun canal, la route accepte en développement et répond 503 en production. Sur une préversion, `LEAD_DEMO_MODE=true` lève ce refus et un encadré « Mode démonstration » le signale.
 
 ## Variables d'environnement
 
@@ -101,7 +113,7 @@ Voir `.env.example`. Par défaut, le site demande aux moteurs de ne pas l'indexe
 2. **Confirmer le statut du cabinet pour le crédit.** L'univers « Financer » suppose une immatriculation à l'ORIAS pour l'intermédiation en opérations de banque. La catégorie est à renseigner dans `site.ts` (`creditStatus`) et dans les mentions légales ; sans elle, ces pages ne doivent pas être publiées.
 3. **Faire vérifier les barèmes** de `baremes.ts` (plafond de la Sécurité sociale, droits de succession, assurance-vie) et les hypothèses des simulateurs.
 4. **Compléter les encadrés « À compléter »** : adresse, horaires, téléphone des hébergeurs, parcours de l'équipe, liste des assureurs, barème d'honoraires.
-5. **Brancher** le CRM (`LEAD_WEBHOOK_URL`), la mesure d'audience (`NEXT_PUBLIC_GTM_ID`) et un bandeau de consentement.
+5. **Brancher** les demandes (voir plus haut) et la mesure d'audience (`NEXT_PUBLIC_GTM_ID`).
 6. **Ajouter** une limitation de débit sur `/api/lead`.
 7. **Prévoir les redirections** des anciennes adresses : `/qui-sommes-nous-` vers `/cabinet/qui-sommes-nous`, `/un-bilan-patrimonial-cest-quoi-` vers `/preparer/bilan-patrimonial`.
 8. **Passer** `NEXT_PUBLIC_SITE_INDEXABLE` à `true`.
