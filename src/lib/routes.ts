@@ -25,7 +25,7 @@ export function allRoutes(): SiteRoute[] {
     ...sectors.map((sector) => at(0.7)(sectorPath(sector.slug))),
     ...cabinetPages.map((page) => at(0.6)(cabinetPath(page.slug))),
     ...guides.map((guide) => at(0.7)(guidePath(guide.slug))),
-    ...['/etre-rappele', '/rendez-vous', '/audit-gratuit', '/contact', '/sinistre', '/faq', '/lexique'].map(at(0.7)),
+    ...['/etre-rappele', '/rendez-vous', '/audit-gratuit', '/contact', '/faq', '/lexique'].map(at(0.7)),
     ...legalLinks.map((link) => at(0.3)(link.href)),
   ];
 }

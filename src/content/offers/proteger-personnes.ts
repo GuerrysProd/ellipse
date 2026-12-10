@@ -39,7 +39,7 @@ export const protegerPersonnes: Offer[] = [
       { q: 'Forfaitaire ou indemnitaire : que choisir ?', a: "Un contrat forfaitaire verse le montant prévu quoi qu'il arrive. Un contrat indemnitaire se limite à la perte constatée, ce qui pénalise les revenus irréguliers." },
     ],
     simulator: 'prevoyance',
-    related: ['proteger/homme-cle', 'proteger/mutuelle-sante', 'proteger/assurance-emprunteur'],
+    related: ['proteger/mutuelle-sante', 'proteger/assurance-emprunteur'],
   },
   {
     slug: 'mutuelle-sante',
@@ -76,7 +76,7 @@ export const protegerPersonnes: Offer[] = [
       { q: 'Un indépendant peut-il déduire sa cotisation ?', a: "Dans certaines limites, pour les travailleurs non salariés, avec un contrat éligible." },
       { q: 'Que deviennent les garanties au départ en retraite ?', a: "Vous pouvez conserver le contrat de votre entreprise à des conditions encadrées, mais un contrat individuel est souvent mieux ajusté." },
     ],
-    related: ['proteger/prevoyance', 'proteger/sante-prevoyance-collective', 'preparer/dependance'],
+    related: ['proteger/prevoyance', 'preparer/dependance'],
   },
   {
     slug: 'assurance-emprunteur',
@@ -114,43 +114,6 @@ export const protegerPersonnes: Offer[] = [
       { q: 'La banque peut-elle refuser ?', a: "Seulement si les garanties ne sont pas équivalentes, et elle doit motiver son refus par écrit." },
     ],
     simulator: 'emprunteur',
-    related: ['proteger/prevoyance', 'preparer/assurance-vie', 'proteger/homme-cle'],
-  },
-  {
-    slug: 'auto-habitation',
-    universe: 'proteger',
-    group,
-    name: 'Auto et habitation',
-    tagline: 'Les assurances du quotidien',
-    title: 'Assurance auto et habitation : comparatif par un courtier',
-    description:
-      "Assurance auto, habitation et propriétaire non occupant : un courtier compare plus de 87 compagnies pour les particuliers de la région de Chalon-sur-Saône.",
-    h1: 'Assurance auto et habitation',
-    intro:
-      "Ces contrats se signent vite et se relisent rarement. Les revoir permet souvent de mieux se couvrir pour le même budget, surtout quand la situation du foyer a changé.",
-    audience: [
-      'Particuliers, propriétaires ou locataires',
-      'Propriétaires bailleurs',
-      'Clients professionnels du cabinet qui veulent un seul interlocuteur',
-    ],
-    covers: [
-      { name: "L'habitation", text: "Incendie, dégâts des eaux, vol, catastrophes naturelles, responsabilité civile de la famille." },
-      { name: "L'automobile", text: "Du tiers à la formule tous risques, avec assistance et protection du conducteur." },
-      { name: 'Le bien loué', text: "Propriétaire non occupant, loyers impayés, protection juridique du bailleur." },
-      { name: 'Les biens particuliers', text: "Objets de valeur, cave à vin, dépendances, piscine, véhicule de collection." },
-    ],
-    checks: [
-      'Le capital mobilier correspond-il à ce que vous possédez vraiment ?',
-      "Les dépendances et aménagements extérieurs sont-ils déclarés ?",
-      'La protection du conducteur est-elle suffisante en cas d\'accident responsable ?',
-    ],
-    role:
-      "Nous reprenons vos contrats, signalons les écarts avec votre situation et comparons les assureurs du réseau à garanties identiques.",
-    faq: [
-      { q: 'Quand peut-on résilier ?', a: "À tout moment après la première année, sans frais. Le nouvel assureur effectue les démarches." },
-      { q: 'Un locataire doit-il s\'assurer ?', a: "Oui, au minimum pour les risques locatifs. Le bailleur peut exiger une attestation chaque année." },
-      { q: 'Pourquoi passer par un courtier pour ces contrats ?', a: "Pour comparer plusieurs assureurs en une fois et garder le même interlocuteur en cas de sinistre." },
-    ],
-    related: ['proteger/assurance-emprunteur', 'proteger/mutuelle-sante', 'proteger/protection-juridique'],
+    related: ['proteger/prevoyance', 'preparer/assurance-vie'],
   },
 ];

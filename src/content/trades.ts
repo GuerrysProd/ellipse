@@ -1,6 +1,6 @@
 import type { Trade } from './types';
 
-const baseOffers = ['proteger/decennale', 'proteger/rc-pro-batiment', 'proteger/flotte-automobile', 'proteger/prevoyance'];
+const baseOffers = ['proteger/decennale', 'proteger/prevoyance'];
 
 /** Pages par métier du bâtiment : ce que l'attestation doit mentionner, et les risques propres au métier. */
 export const trades: Trade[] = [
@@ -33,14 +33,14 @@ export const trades: Trade[] = [
       "Assurance décennale du couvreur et du charpentier : étanchéité, travail en hauteur, photovoltaïque. Étude comparative par un courtier à Chalon-sur-Saône.",
     h1: 'Assurance du couvreur et du charpentier',
     intro:
-      "L'eau est la première cause de sinistre dans le bâtiment. La couverture est donc tarifée à part, et la description de vos techniques compte autant que votre chiffre d'affaires.",
+      "L'eau est la première cause de dommages dans le bâtiment. La couverture est donc tarifée à part, et la description de vos techniques compte autant que votre chiffre d'affaires.",
     activities: ['Couverture en tuiles, ardoises, zinc, bac acier', 'Charpente bois traditionnelle et industrielle', 'Zinguerie', 'Étanchéité de toitures-terrasses', 'Pose de fenêtres de toit', 'Pose de panneaux photovoltaïques'],
     risks: [
       { name: 'Infiltrations', text: "Un défaut d'étanchéité dégrade l'ouvrage et son contenu : les montants montent vite." },
       { name: 'Travail en hauteur', text: "Le risque d'accident du travail est élevé : la faute inexcusable de l'employeur doit être garantie." },
       { name: 'Photovoltaïque', text: "Une activité à part, avec des exigences de qualification, que beaucoup de contrats excluent par défaut." },
     ],
-    offers: [...baseOffers, 'proteger/sante-prevoyance-collective'],
+    offers: [...baseOffers, 'proteger/mutuelle-sante'],
     faq: [
       { q: "L'étanchéité est-elle comprise dans la couverture ?", a: "Non. L'étanchéité de toiture-terrasse est une activité distincte, à déclarer séparément." },
       { q: 'Puis-je poser du photovoltaïque avec ma décennale actuelle ?', a: "Seulement si l'activité est inscrite sur votre attestation, souvent sous condition de qualification." },
@@ -54,7 +54,7 @@ export const trades: Trade[] = [
       "Assurance décennale du plombier et du chauffagiste : dégâts des eaux, pompes à chaleur, gaz. Étude comparative par un courtier à Chalon-sur-Saône.",
     h1: 'Assurance du plombier et du chauffagiste',
     intro:
-      "Vos sinistres sont fréquents et rarement spectaculaires : une fuite derrière une cloison, une chaudière mal réglée. Les énergies renouvelables ont ajouté des activités que tous les contrats ne couvrent pas.",
+      "Vos incidents sont fréquents et rarement spectaculaires : une fuite derrière une cloison, une chaudière mal réglée. Les énergies renouvelables ont ajouté des activités que tous les contrats ne couvrent pas.",
     activities: ['Plomberie sanitaire', 'Chauffage et chaudières gaz, fioul, bois', 'Pompes à chaleur et climatisation', 'Chauffe-eau solaire et thermodynamique', 'Ventilation', 'Entretien et dépannage'],
     risks: [
       { name: 'Dégâts des eaux', text: "Ils touchent l'ouvrage, le mobilier du client et parfois les voisins : responsabilité civile et décennale se complètent." },
@@ -78,7 +78,7 @@ export const trades: Trade[] = [
       "Le métier est bien accepté par les assureurs, mais il s'élargit vite : bornes de recharge, domotique, photovoltaïque. Chaque extension doit apparaître sur l'attestation.",
     activities: ['Installations électriques courants forts', 'Courants faibles, domotique, alarmes', 'Bornes de recharge pour véhicules', 'Chauffage électrique', 'Photovoltaïque', 'Dépannage et mise en conformité'],
     risks: [
-      { name: 'Incendie', text: "Un défaut d'installation peut détruire le bâtiment : c'est le sinistre majeur du métier." },
+      { name: 'Incendie', text: "Un défaut d'installation peut détruire le bâtiment : c'est le risque majeur du métier." },
       { name: 'Nouvelles activités', text: "Les bornes de recharge et le photovoltaïque exigent qualification et déclaration." },
       { name: 'Dommages immatériels', text: "Une panne qui arrête l'activité d'un client professionnel coûte davantage que la réparation." },
     ],
@@ -100,7 +100,7 @@ export const trades: Trade[] = [
     activities: ['Plâtrerie, plaques de plâtre, cloisons', 'Isolation thermique par l\'intérieur', 'Isolation thermique par l\'extérieur', 'Peinture intérieure et extérieure', 'Ravalement et imperméabilisation de façade', 'Revêtements de sols et de murs'],
     risks: [
       { name: "Isolation par l'extérieur", text: "Une activité à fort enjeu, qui touche à l'étanchéité de la façade et exige une déclaration précise." },
-      { name: 'Dommages chez le client', text: "Taches, mobilier abîmé, sols rayés : des sinistres fréquents en site occupé." },
+      { name: 'Dommages chez le client', text: "Taches, mobilier abîmé, sols rayés : des dommages fréquents en site occupé." },
       { name: 'Travaux de rénovation énergétique', text: "Ils supposent souvent une qualification, que l'assureur vérifie." },
     ],
     offers: baseOffers,
@@ -124,7 +124,7 @@ export const trades: Trade[] = [
       { name: "L'atelier", text: "Machines, stocks de bois, poussières : le risque d'incendie est élevé et appelle une multirisque adaptée." },
       { name: 'Vérandas', text: "Une activité à part entière, proche de la construction, à déclarer séparément." },
     ],
-    offers: [...baseOffers, 'proteger/multirisque-professionnelle'],
+    offers: baseOffers,
     faq: [
       { q: 'La pose de cuisines relève-t-elle de la décennale ?', a: "En général non, sauf travaux touchant au bâti. Elle relève de la responsabilité civile professionnelle." },
       { q: 'Mon atelier est-il couvert par ma décennale ?', a: "Non. Les locaux, les machines et les stocks relèvent d'une multirisque professionnelle." },
@@ -138,14 +138,14 @@ export const trades: Trade[] = [
       "Assurance des entreprises de terrassement et de travaux publics : réseaux enterrés, engins, responsabilité. Étude par un courtier à Chalon-sur-Saône.",
     h1: 'Assurance du terrassier et des travaux publics',
     intro:
-      "Votre capital roule et creuse. Le sinistre type n'est pas un désordre dix ans après, mais un réseau arraché ou un engin renversé le jour même.",
+      "Votre capital roule et creuse. Le dommage type n'est pas un désordre dix ans après, mais un réseau arraché ou un engin renversé le jour même.",
     activities: ['Terrassement et fouilles', 'Voirie et réseaux divers', 'Assainissement individuel et collectif', 'Démolition', 'Enrochement et soutènement', 'Aménagements extérieurs'],
     risks: [
       { name: 'Réseaux enterrés', text: "Câble, conduite de gaz, fibre : un arrachement engage votre responsabilité, parfois pour des montants très élevés." },
       { name: 'Engins', text: "Bris, renversement, vol : un parc qui représente l'essentiel de la valeur de l'entreprise." },
       { name: 'Ouvrages de soutènement', text: "Des ouvrages qui relèvent de la décennale et que les assureurs examinent avec soin." },
     ],
-    offers: ['proteger/engins-de-chantier', 'proteger/rc-pro-batiment', 'proteger/decennale', 'proteger/flotte-automobile'],
+    offers: ['proteger/engins-de-chantier', 'proteger/decennale'],
     faq: [
       { q: 'Le terrassement relève-t-il de la décennale ?', a: "Oui lorsqu'il prépare ou constitue un ouvrage. Les réseaux et les soutènements en font partie." },
       { q: 'Les dommages aux réseaux sont-ils couverts ?', a: "Par la responsabilité civile, à condition d'avoir respecté les démarches de déclaration préalable aux travaux." },

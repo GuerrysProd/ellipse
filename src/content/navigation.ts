@@ -8,6 +8,8 @@ export interface NavLink {
   href: string;
   label: string;
   hint?: string;
+  /** Lien mis en avant : intitulé plus grand, en tête de sa colonne. */
+  featured?: boolean;
 }
 
 export interface NavMenu {
@@ -22,25 +24,15 @@ export interface NavMenu {
 const offerGroups = (universe: Universe) =>
   groupedOffers(universe).map(({ group, offers }) => ({
     title: group,
-    links: offers.map((offer) => ({ href: offerPath(offer), label: offer.name, hint: offer.tagline })),
+    links: offers.map((offer) => ({ href: offerPath(offer), label: offer.name, hint: offer.tagline, featured: offer.highlight })),
   }));
 
 const universeMenu = (universe: Universe): NavMenu => ({ id: universe, label: universes[universe].name, href: universes[universe].path, allLabel: universes[universe].allLabel, groups: offerGroups(universe) });
 
+const particulier = profiles.find((profile) => profile.slug === 'particulier')!;
+const profileLink = (profile: (typeof profiles)[number]): NavLink => ({ href: profilePath(profile.slug), label: profile.name, hint: profile.tagline });
+
 export const menus: NavMenu[] = [
-  universeMenu('proteger'),
-  universeMenu('preparer'),
-  universeMenu('financer'),
-  {
-    id: 'vous-etes',
-    label: 'Vous êtes',
-    href: '/vous-etes',
-    allLabel: 'Tous les profils',
-    groups: [
-      { links: profiles.map((profile) => ({ href: profilePath(profile.slug), label: profile.name, hint: profile.tagline })) },
-      { title: 'Par métier', links: [{ href: '/metiers', label: 'Métiers du bâtiment', hint: 'Maçon, couvreur, plombier, électricien…' }] },
-    ],
-  },
   {
     id: 'cabinet',
     label: 'Le cabinet',
@@ -51,31 +43,34 @@ export const menus: NavMenu[] = [
       {
         title: 'Nous joindre',
         links: [
+          { href: '/rendez-vous', label: 'Prendre rendez-vous', hint: 'Au cabinet, chez vous ou en visioconférence' },
           { href: '/secteurs', label: "Zones d'intervention", hint: 'Chalon-sur-Saône et 100 km alentour' },
           { href: '/contact', label: 'Contact', hint: 'Téléphone, e-mail, message' },
         ],
       },
     ],
   },
+  universeMenu('proteger'),
+  universeMenu('preparer'),
+  universeMenu('financer'),
   {
-    id: 'informer',
-    label: "S'informer",
-    href: '/guides',
-    allLabel: 'Tous les guides',
+    id: 'vous-etes',
+    label: 'Vous êtes',
+    href: '/vous-etes',
+    allLabel: 'Tous les profils',
     groups: [
       {
         links: [
-          { href: '/guides', label: 'Guides pratiques', hint: 'Bâtiment, vigne, dirigeant, épargne' },
-          { href: '/faq', label: 'Questions fréquentes', hint: 'Les réponses courtes' },
-          { href: '/lexique', label: 'Lexique', hint: "Les mots de l'assurance, en clair" },
-          { href: '/sinistre', label: 'En cas de sinistre', hint: 'Les bons réflexes' },
+          ...profiles.filter((profile) => profile !== particulier).map(profileLink),
+          { href: '/metiers', label: 'Métiers du bâtiment', hint: 'Maçon, couvreur, plombier, électricien…' },
         ],
       },
+      { links: [profileLink(particulier)] },
     ],
   },
 ];
 
-/** Les trois actions mises en avant sur tout le site. */
+/** Les actions du site. Seuls le rendez-vous et le rappel sont mis en avant ; les simulateurs restent accessibles dans les pages. */
 export const actions = {
   simulate: { href: '/simulateurs', label: 'Faire une simulation' },
   callback: { href: '/etre-rappele', label: 'Être rappelé' },

@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowRight, Calculator, CalendarDays, ChevronDown, Menu, PhoneCall, X } from 'lucide-react';
+import { ArrowRight, CalendarDays, ChevronDown, Menu, PhoneCall, X } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
@@ -27,7 +27,7 @@ function MenuLinks({ menu, onNavigate }: { menu: NavMenu; onNavigate: () => void
                       </span>
                     )}
                     <span>
-                      <span className="block text-[0.95rem] leading-snug font-semibold text-ink">{link.label}</span>
+                      <span className={link.featured ? 'block font-serif text-[1.75rem] leading-none font-medium text-ink' : 'block text-[0.95rem] leading-snug font-semibold text-ink'}>{link.label}</span>
                       {link.hint && <span className="block text-[0.82rem] leading-snug text-slate">{link.hint}</span>}
                     </span>
                   </Link>
@@ -41,7 +41,7 @@ function MenuLinks({ menu, onNavigate }: { menu: NavMenu; onNavigate: () => void
   );
 }
 
-/** En-tête fixe : logo, cinq menus déroulants et les actions du site. */
+/** En-tête fixe : logo, cinq menus déroulants, l'appel et la prise de rendez-vous. */
 export function Header() {
   const pathname = usePathname();
   const [openMenu, setOpenMenu] = useState<string | null>(null);
@@ -103,14 +103,14 @@ export function Header() {
         </nav>
 
         <div className="hidden items-center gap-2 lg:flex">
-          {/* Entre 1024 et 1280 px, le bouton de rappel se réduit à son icône pour laisser la place aux six menus. */}
+          {/* Entre 1024 et 1280 px, le bouton de rappel se réduit à son icône pour laisser la place aux menus. */}
           <Link href={actions.callback.href} className="btn-outline min-h-11 px-3 py-2 text-sm xl:px-5" aria-label={actions.callback.label}>
             <PhoneCall className="size-4" strokeWidth={1.8} aria-hidden="true" />
             <span className="hidden xl:inline">{actions.callback.label}</span>
           </Link>
-          <Link href={actions.simulate.href} className="btn min-h-11 px-4 py-2 text-sm xl:px-5">
-            <Calculator className="size-4" strokeWidth={1.8} aria-hidden="true" />
-            Ma simulation
+          <Link href={actions.booking.href} className="btn min-h-11 px-4 py-2 text-sm xl:px-5">
+            <CalendarDays className="size-4" strokeWidth={1.8} aria-hidden="true" />
+            Prendre rendez-vous
           </Link>
         </div>
 
@@ -136,13 +136,13 @@ export function Header() {
             <aside className="surface-dark relative hidden flex-col justify-between overflow-hidden rounded-3xl p-6 text-white xl:flex">
               <div>
                 <p className="eyebrow text-mist">{active.label}</p>
-                <p className="mt-3 font-serif text-2xl leading-tight">Faites le point en quelques minutes</p>
-                <p className="mt-2 text-sm text-white/70">Un simulateur gratuit, puis un courtier pour en parler.</p>
+                <p className="mt-3 font-serif text-2xl leading-tight">Faisons le point ensemble</p>
+                <p className="mt-2 text-sm text-white/70">Un premier rendez-vous gratuit, au cabinet, chez vous ou en visioconférence.</p>
               </div>
               <div className="mt-6 grid gap-2">
-                <Link href={actions.simulate.href} onClick={closeAll} className="btn-light min-h-11 px-4 py-2 text-sm">
-                  <Calculator className="size-4" aria-hidden="true" />
-                  {actions.simulate.label}
+                <Link href={actions.booking.href} onClick={closeAll} className="btn-light min-h-11 px-4 py-2 text-sm">
+                  <CalendarDays className="size-4" aria-hidden="true" />
+                  {actions.booking.label}
                 </Link>
                 <Link href={active.href} onClick={closeAll} className="btn-glass min-h-11 px-4 py-2 text-sm">
                   {active.allLabel}
@@ -188,17 +188,13 @@ export function Header() {
               ))}
             </ul>
             <div className="mt-6 grid gap-2.5">
-              <Link href={actions.simulate.href} onClick={closeAll} className="btn">
-                <Calculator className="size-4.5" aria-hidden="true" />
-                {actions.simulate.label}
+              <Link href={actions.booking.href} onClick={closeAll} className="btn">
+                <CalendarDays className="size-4.5" aria-hidden="true" />
+                {actions.booking.label}
               </Link>
               <Link href={actions.callback.href} onClick={closeAll} className="btn-outline">
                 <PhoneCall className="size-4.5" aria-hidden="true" />
                 {actions.callback.label}
-              </Link>
-              <Link href={actions.booking.href} onClick={closeAll} className="btn-outline">
-                <CalendarDays className="size-4.5" aria-hidden="true" />
-                {actions.booking.label}
               </Link>
               <a href={`tel:${site.phone.e164}`} className="mt-2 text-center font-semibold text-petrol">
                 {site.phone.display}

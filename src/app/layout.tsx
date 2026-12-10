@@ -4,6 +4,7 @@ import Script from 'next/script';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { JsonLd } from '@/components/JsonLd';
+import { ConsentBanner } from '@/components/ConsentBanner';
 import { MobileActionBar } from '@/components/MobileActionBar';
 import { RevealObserver } from '@/components/RevealObserver';
 import { isIndexable, site } from '@/content/site';
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
 
 const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
 
-// Consent Mode v2 : tout est refusé par défaut, le bandeau de consentement lèvera les refus.
+// Consent Mode v2 : tout est refusé par défaut. Le bandeau (ConsentBanner) lève le refus de mesure si l'internaute l'accepte.
 const gtmScript = (id: string) => `
 window.dataLayer = window.dataLayer || [];
 function gtag(){window.dataLayer.push(arguments);}
@@ -47,6 +48,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="contenu">{children}</main>
         <Footer />
         <MobileActionBar />
+        <ConsentBanner />
         <RevealObserver />
         <JsonLd data={organizationSchema()} />
         {gtmId && (

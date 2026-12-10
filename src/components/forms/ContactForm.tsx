@@ -6,13 +6,13 @@ import { ConsentBox, DemoNotice, ErrorText, Honeypot, SendFailure, TextField } f
 import { useLeadSubmit } from './useLeadSubmit';
 
 const SUBJECTS = [
+  'Bilan patrimonial',
   'Assurance du bâtiment',
   'Assurance viticole ou agricole',
   "Assurance de l'entreprise",
   'Prévoyance, santé, emprunteur',
   'Épargne, retraite, transmission',
   'Crédit, regroupement de crédits',
-  'Sinistre en cours',
   'Partenariat',
   'Autre demande',
 ];

@@ -80,7 +80,7 @@ export const patrimoine: Simulator[] = [
       { q: 'Comment connaître les indemnités de mon régime ?', a: "Elles dépendent de votre statut et de vos revenus déclarés. Nous les calculons avec vous à partir de votre dernier avis d'imposition." },
       { q: 'Quelle franchise choisir ?', a: "Celle que votre trésorerie personnelle peut supporter. Une franchise de trente jours coûte nettement moins cher qu'une franchise de quinze." },
     ],
-    offers: ['proteger/prevoyance', 'proteger/homme-cle', 'proteger/assurance-emprunteur'],
+    offers: ['proteger/prevoyance', 'proteger/assurance-emprunteur'],
   },
 
   {
@@ -227,7 +227,7 @@ export const patrimoine: Simulator[] = [
       { q: 'Où trouver mon plafond exact ?', a: "Sur votre dernier avis d'imposition, à la rubrique consacrée à l'épargne retraite." },
       { q: 'Un PER est-il utile dans la tranche à 11 % ?', a: "L'avantage fiscal y est faible. Une assurance-vie, qui reste disponible, est souvent préférable." },
     ],
-    offers: ['preparer/per', 'preparer/retraite-dirigeant', 'preparer/assurance-vie'],
+    offers: ['preparer/per', 'preparer/assurance-vie'],
   },
 
   {
@@ -302,7 +302,7 @@ export const patrimoine: Simulator[] = [
       { q: 'Quelle hypothèse retenir ?', a: "La prudente si vous voulez un plancher raisonnable. Les autres supposent d'accepter des variations, à la hausse comme à la baisse." },
       { q: 'Peut-on modifier ses versements en cours de route ?', a: "Oui. Les versements programmés peuvent être augmentés, réduits ou suspendus." },
     ],
-    offers: ['preparer/assurance-vie', 'preparer/epargne-projets', 'preparer/transmission'],
+    offers: ['preparer/assurance-vie', 'preparer/transmission'],
   },
 
   {
@@ -395,7 +395,7 @@ export const patrimoine: Simulator[] = [
       { q: 'Quel complément viser ?', a: "La différence entre vos dépenses prévues à la retraite et vos pensions estimées. Nous la calculons à partir de votre relevé de carrière." },
       { q: 'Quelle enveloppe utiliser ?', a: "PER, assurance-vie ou contrat financé par l'entreprise : le choix dépend de votre fiscalité et de votre besoin de disponibilité." },
     ],
-    offers: ['preparer/retraite-dirigeant', 'preparer/per', 'preparer/assurance-vie'],
+    offers: ['preparer/per', 'preparer/assurance-vie'],
   },
 
   {
@@ -460,7 +460,7 @@ export const patrimoine: Simulator[] = [
             ],
           },
         ],
-        notes: ["Estimation fondée sur les barèmes en vigueur à la date de mise à jour du site. Elle ne constitue ni un conseil fiscal ni un conseil juridique : votre notaire reste l'interlocuteur pour organiser votre succession."],
+        notes: ["Estimation fondée sur les barèmes en vigueur à la date de mise à jour du site. Elle ne constitue ni un conseil fiscal ni un conseil juridique : votre notaire reste la bonne personne pour organiser votre succession."],
       };
     },
     explain: [
@@ -625,6 +625,6 @@ export const patrimoine: Simulator[] = [
       { q: 'Quelle marge de sécurité retenir ?', a: "Trois mois est un repère courant. Six mois se justifie quand les encaissements sont irréguliers ou concentrés sur peu de clients." },
       { q: 'La trésorerie placée reste-t-elle mobilisable ?', a: "Oui, par rachat, dans des délais à vérifier pour chaque contrat." },
     ],
-    offers: ['preparer/tresorerie-entreprise', 'preparer/contrat-de-capitalisation', 'proteger/perte-exploitation'],
+    offers: ['preparer/tresorerie-entreprise', 'preparer/contrat-de-capitalisation'],
   },
 ];

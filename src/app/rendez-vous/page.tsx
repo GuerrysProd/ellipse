@@ -32,7 +32,7 @@ export default function Page() {
     <>
       <PageHero crumbs={[{ name: 'Prendre rendez-vous', path: '/rendez-vous' }]} eyebrow="Premier rendez-vous gratuit" icon={CalendarDays} title="Prendre rendez-vous" intro={`Choisissez le créneau qui vous convient pour échanger avec ${site.founder.name}.`} />
       <Section>
-        <div className="max-w-3xl">
+        <div className="mx-auto max-w-6xl">
           <BookingEmbed />
           <p className="mt-6">
             Vous préférez être rappelé ?{' '}

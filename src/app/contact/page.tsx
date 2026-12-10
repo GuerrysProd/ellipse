@@ -1,4 +1,4 @@
-import { CalendarDays, FileSearch, Mail, MapPin, Phone, PhoneCall, Siren } from 'lucide-react';
+import { CalendarDays, FileSearch, Mail, MapPin, Phone, PhoneCall } from 'lucide-react';
 import Link from 'next/link';
 import { FaqList } from '@/components/FaqList';
 import { ContactForm } from '@/components/forms/ContactForm';
@@ -18,7 +18,7 @@ export const metadata = pageMetadata({
 const faq = [
   { q: 'Sous quel délai répondez-vous ?', a: 'Le plus souvent dans la journée, aux jours ouvrés.' },
   { q: 'Puis-je passer au cabinet sans rendez-vous ?', a: 'Mieux vaut prévenir : le cabinet est souvent en déplacement chez ses clients.' },
-  { q: 'Que faire en cas de sinistre urgent ?', a: "Appelez directement le cabinet. La page « En cas de sinistre » rappelle les premiers réflexes." },
+  { q: 'Que préparer pour un premier rendez-vous ?', a: "Vos contrats en cours et, si vous êtes chef d'entreprise, les derniers comptes de la société. Rien n'est obligatoire : le premier échange sert d'abord à comprendre votre situation." },
 ];
 
 export default function Page() {
@@ -74,7 +74,6 @@ export default function Page() {
                 { href: actions.callback.href, icon: PhoneCall, label: actions.callback.label, text: 'Trois champs, nous vous appelons.' },
                 { href: actions.booking.href, icon: CalendarDays, label: actions.booking.label, text: 'Choisissez votre créneau.' },
                 { href: '/audit-gratuit', icon: FileSearch, label: 'Faire relire mes contrats', text: 'Un état des lieux écrit, gratuit.' },
-                { href: '/sinistre', icon: Siren, label: 'Déclarer un sinistre', text: 'Les premiers réflexes.' },
               ].map(({ href, icon: Icon, label, text }) => (
                 <li key={href}>
                   <Link href={href} className="group flex h-full items-start gap-3 rounded-2xl border border-line p-4 transition-colors hover:border-petrol hover:bg-pearl">

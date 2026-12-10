@@ -7,7 +7,6 @@ import { Section } from '@/components/Section';
 import { profileIcons } from '@/components/icons';
 import { photos, profilePhotos } from '@/content/images';
 import { profilePath, profiles } from '@/content/profiles';
-import { simulatorPath } from '@/content/simulators';
 import { tradePath, trades } from '@/content/trades';
 import { offerCards, simulatorCards } from '@/lib/links';
 import { pageMetadata } from '@/lib/seo';
@@ -31,7 +30,6 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function Page({ params }: Props) {
   const profile = find((await params).slug);
-  const simulate = { href: simulatorPath(profile.simulators[0]), label: 'Faire le point' };
   return (
     <>
       <PageHero
@@ -45,7 +43,7 @@ export default async function Page({ params }: Props) {
         intro={profile.intro}
         photo={photos[profilePhotos[profile.slug]]}
       >
-        <Actions simulate={simulate} onDark />
+        <Actions onDark />
       </PageHero>
 
       <Section eyebrow="Ce qui compte" title="Vos enjeux">
@@ -70,7 +68,7 @@ export default async function Page({ params }: Props) {
         <FaqList items={profile.faq} />
       </Section>
 
-      <CtaBand source={`profil:${profile.slug}`} simulate={simulate} />
+      <CtaBand source={`profil:${profile.slug}`} />
     </>
   );
 }

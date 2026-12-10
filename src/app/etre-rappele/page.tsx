@@ -30,7 +30,7 @@ export default function Page() {
             </div>
             <div>
               <h2 className="mb-5 text-3xl">Pour quels sujets ?</h2>
-              <BulletList items={['Une décennale, une attestation, une échéance qui approche', 'Les assurances de votre domaine ou de votre exploitation', 'Votre prévoyance, votre mutuelle, votre assurance de prêt', 'Votre retraite, votre épargne, votre transmission', 'Un sinistre en cours']} />
+              <BulletList items={['Un bilan de votre patrimoine', 'Votre retraite, votre épargne, votre transmission', 'Votre prévoyance, votre mutuelle, votre assurance de prêt', 'Une décennale, une attestation, une échéance qui approche', 'Les assurances de votre domaine ou de votre exploitation']} />
             </div>
             <p>
               Vous préférez choisir un créneau ?{' '}

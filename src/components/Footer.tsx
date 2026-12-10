@@ -1,6 +1,7 @@
 import { Mail, MapPin, Phone } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { ConsentSettingsLink } from './ConsentBanner';
 import { cabinetPages, cabinetPath } from '@/content/cabinet';
 import { legalLinks, sectorLinks, type NavLink } from '@/content/navigation';
 import { offerPath, offersOf } from '@/content/offers';
@@ -91,7 +92,6 @@ export function Footer() {
               { href: '/guides', label: 'Guides pratiques' },
               { href: '/faq', label: 'Questions fréquentes' },
               { href: '/lexique', label: 'Lexique' },
-              { href: '/sinistre', label: 'En cas de sinistre' },
               { href: '/audit-gratuit', label: 'Audit gratuit de vos contrats' },
             ]}
           />
@@ -124,6 +124,9 @@ export function Footer() {
               </Link>
             </li>
           ))}
+          <li>
+            <ConsentSettingsLink className="transition-colors hover:text-white" />
+          </li>
         </ul>
         <p>
           {site.legalName}, {site.legal.form}, siège social {site.legal.headOffice}. SIRET {site.legal.siret}, {site.legal.rcs}. Immatriculé à l'ORIAS sous le n° {site.legal.orias} en qualité de {site.legal.oriasCategory} (

@@ -8,7 +8,6 @@ import { Section } from '@/components/Section';
 import { cabinetPath } from '@/content/cabinet';
 import { guidePath, guides } from '@/content/guides';
 import { guidePhoto } from '@/content/images';
-import { simulatorPath } from '@/content/simulators';
 import { site } from '@/content/site';
 import { offerCards, simulatorCards } from '@/lib/links';
 import { articleSchema } from '@/lib/schema';
@@ -35,7 +34,6 @@ export async function generateMetadata({ params }: Props) {
 export default async function Page({ params }: Props) {
   const guide = find((await params).slug);
   const path = guidePath(guide.slug);
-  const simulate = guide.simulator ? { href: simulatorPath(guide.simulator), label: 'Simuler ma situation' } : undefined;
   return (
     <>
       <JsonLd data={articleSchema({ title: guide.title, description: guide.description, path, date: guide.date })} />
@@ -51,7 +49,7 @@ export default async function Page({ params }: Props) {
       >
         <p className="text-sm text-white/75">
           Par{' '}
-          <Link href={cabinetPath(site.founder.slug)} className="font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">
+          <Link href={cabinetPath('equipe')} className="font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">
             {site.founder.name}
           </Link>
           , courtier en assurance · Publié le <time dateTime={guide.date}>{dateFormat.format(new Date(guide.date))}</time>
@@ -95,7 +93,7 @@ export default async function Page({ params }: Props) {
         <FaqList items={guide.faq} />
       </Section>
 
-      <CtaBand source={`guide:${guide.slug}`} simulate={simulate} title="Appliquer ce guide à votre situation" />
+      <CtaBand source={`guide:${guide.slug}`} title="Appliquer ce guide à votre situation" />
     </>
   );
 }

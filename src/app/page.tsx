@@ -11,6 +11,7 @@ import { Orbits } from '@/components/Orbits';
 import { Photo } from '@/components/Photo';
 import { Section } from '@/components/Section';
 import { Todo } from '@/components/Todo';
+import { TeamGrid } from '@/components/TeamGrid';
 import { TrustStrip } from '@/components/TrustStrip';
 import { cabinetPath } from '@/content/cabinet';
 import { faqCategories } from '@/content/faq';
@@ -19,41 +20,47 @@ import { guidePhoto, photos, profilePhotos, type Photo as PhotoData } from '@/co
 import { actions, sectorLinks } from '@/content/navigation';
 import { getOffer, offerPath, universes } from '@/content/offers';
 import { profilePath, profiles } from '@/content/profiles';
-import { getSimulator, simulatorPath, simulators } from '@/content/simulators';
+import { getSimulator, simulatorPath } from '@/content/simulators';
 import { site } from '@/content/site';
 import type { Universe } from '@/content/types';
 import { simulatorCards } from '@/lib/links';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
-  title: `${site.name} : courtier en assurance à ${site.baseCity}`,
+  title: `${site.name} : gestion de patrimoine et assurance à ${site.baseCity}`,
   description: site.description,
   path: '/',
 });
 
 const method = [
-  { name: 'Écouter', text: 'Un premier échange pour comprendre votre activité et ce qui vous amène.' },
-  { name: "Auditer l'existant", text: 'Vos contrats relus un par un, avec un état des lieux écrit.' },
-  { name: 'Comparer', text: `Plus de ${site.insurersCount} compagnies consultées, une recommandation motivée.` },
-  { name: 'Suivre', text: 'Un point annuel et le même interlocuteur en cas de sinistre.' },
+  { name: "Écoute et audit de l'existant", text: 'Un premier échange sur votre situation, puis vos contrats et votre patrimoine passés en revue.' },
+  { name: 'Bilan et préconisation', text: 'Un bilan écrit et des préconisations motivées, comparées sur le marché.' },
+  { name: 'Mise en place', text: 'Les solutions retenues mises en œuvre, contrat par contrat.' },
+  { name: 'Suivi', text: 'Un point régulier pour adapter votre patrimoine à chaque étape de votre vie.' },
 ];
 
-const quickSimulators = ['decennale', 'recolte', 'prevoyance', 'bilan-patrimonial'];
+/** Les quatre entrées du premier écran, avec un intitulé propre à l'accueil. */
+const quickEntries = [
+  { slug: 'per', label: 'Optimiser sa fiscalité' },
+  { slug: 'retraite', label: 'Retraite' },
+  { slug: 'bilan-patrimonial', label: 'Bilan patrimonial express' },
+  { slug: 'emprunteur', label: 'Assurance emprunteur' },
+];
 
 const panels: { universe: Universe; eyebrow: string; photo: PhotoData; offers: string[] }[] = [
-  { universe: 'proteger', eyebrow: "Aujourd'hui", photo: photos.echafaudage, offers: ['proteger/decennale', 'proteger/assurance-viticole', 'proteger/perte-exploitation', 'proteger/homme-cle', 'proteger/prevoyance'] },
-  { universe: 'preparer', eyebrow: 'Demain', photo: photos.vignesCouchant, offers: ['preparer/assurance-vie', 'preparer/per', 'preparer/retraite-dirigeant', 'preparer/transmission', 'preparer/bilan-patrimonial'] },
+  { universe: 'proteger', eyebrow: "Aujourd'hui", photo: photos.famille, offers: ['proteger/prevoyance', 'proteger/mutuelle-sante', 'proteger/assurance-emprunteur'] },
+  { universe: 'preparer', eyebrow: 'Demain', photo: photos.vignesCouchant, offers: ['preparer/scpi', 'preparer/assurance-vie', 'preparer/per', 'preparer/transmission', 'preparer/bilan-patrimonial'] },
 ];
 
 /** Un guide par thème, pour varier les sujets présentés à l'accueil. */
-const featuredGuides = ['assurance-decennale-obligations', 'assurance-recolte-vigne', 'prevoyance-dirigeant-statut', 'clause-beneficiaire'].map((slug) => guides.find((guide) => guide.slug === slug)!);
+const featuredGuides = ['per-ou-assurance-vie', 'clause-beneficiaire', 'prevoyance-dirigeant-statut', 'assurance-decennale-obligations'].map((slug) => guides.find((guide) => guide.slug === slug)!);
 
 const delay = (ms: number) => ({ '--reveal-delay': `${ms}ms` }) as CSSProperties;
 
 export default function HomePage() {
   return (
     <>
-      {/* Premier écran : Chalon-sur-Saône, la signature du cabinet, les trois actions. */}
+      {/* Premier écran : Chalon-sur-Saône, la signature du cabinet, le rendez-vous et le rappel. */}
       <section className="relative isolate overflow-hidden bg-ink text-white">
         <Photo photo={photos.chalonQuais} sizes="100vw" priority className="-z-20" />
         <span aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-r from-ink via-ink/85 to-ink/25" />
@@ -66,14 +73,14 @@ export default function HomePage() {
           <div className="animate-rise">
             <p className="flex items-center gap-4 text-[0.72rem] font-semibold tracking-[0.3em] text-mist uppercase">
               <span className="h-px w-10 bg-mist/70" aria-hidden="true" />
-              Courtier en assurance · {site.baseCity}
+              Gestion de patrimoine · {site.baseCity}
             </p>
             <h1 className="mt-7 text-5xl leading-[1.02] text-white sm:text-7xl xl:text-[5.5rem]">
               Protéger aujourd'hui,
               <span className="block text-mist italic">préparer demain.</span>
             </h1>
             <p className="mt-7 max-w-xl text-lg text-white/80 sm:text-xl">
-              {site.name} assure les artisans du bâtiment, les vignerons, les agriculteurs et les dirigeants de Bourgogne du Sud, puis les aide à préparer leur retraite et leur transmission.
+              {site.name} accompagne les indépendants, les chefs d'entreprise et les agriculteurs de Bourgogne du Sud dans la gestion de leur patrimoine : transmission, fiscalité, protection, retraite et enrichissement.
             </p>
             <Actions className="mt-10" onDark />
 
@@ -97,7 +104,7 @@ export default function HomePage() {
             <p className="eyebrow text-mist">Gratuit · quelques minutes</p>
             <p className="mt-3 font-serif text-3xl leading-tight font-medium">Faites le point sur votre situation</p>
             <ul className="mt-6 grid gap-2">
-              {quickSimulators.map((slug) => {
+              {quickEntries.map(({ slug, label }) => {
                 const simulator = getSimulator(slug);
                 const Icon = simulatorIcons[slug];
                 return (
@@ -107,7 +114,7 @@ export default function HomePage() {
                         <Icon className="size-5" strokeWidth={1.6} aria-hidden="true" />
                       </span>
                       <span className="flex-1">
-                        <span className="block font-semibold">{simulator.name}</span>
+                        <span className="block font-semibold">{label}</span>
                         <span className="block text-sm text-white/75">{simulator.tagline}</span>
                       </span>
                       <ArrowRight className="size-4 text-white/75 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-white" aria-hidden="true" />
@@ -116,10 +123,6 @@ export default function HomePage() {
                 );
               })}
             </ul>
-            <Link href={actions.simulate.href} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-white/85 transition-colors hover:text-white">
-              Les {simulators.length} simulateurs
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </Link>
           </aside>
         </div>
       </section>
@@ -131,7 +134,7 @@ export default function HomePage() {
       </Section>
 
       <Section eyebrow="Gratuit et sans engagement" title="Faites le point en quelques minutes" intro="Des simulateurs pensés pour les situations que nous rencontrons le plus souvent." muted>
-        <CardGrid items={simulatorCards(['decennale', 'recolte', 'prevoyance', 'perte-exploitation', 'per', 'bilan-patrimonial', 'emprunteur', 'transmission'])} columns={4} />
+        <CardGrid items={simulatorCards(['per', 'retraite', 'bilan-patrimonial', 'transmission', 'assurance-vie', 'prevoyance', 'emprunteur', 'tresorerie'])} columns={4} />
         <p className="mt-10" data-reveal>
           <Link href="/simulateurs" className="link-arrow">
             Tous les simulateurs
@@ -141,7 +144,7 @@ export default function HomePage() {
       </Section>
 
       {/* Les deux univers, calqués sur la signature du cabinet. */}
-      <Section eyebrow="Deux temps, un seul interlocuteur" title="Protéger aujourd'hui, préparer demain">
+      <Section eyebrow="Deux temps, un même accompagnement" title="Protéger aujourd'hui, préparer demain">
         <div className="grid gap-6 lg:grid-cols-2">
           {panels.map(({ universe, eyebrow, photo, offers }, index) => {
             const info = universes[universe];
@@ -182,7 +185,7 @@ export default function HomePage() {
             <h3 className="mt-3 font-serif text-4xl font-medium text-ink sm:text-5xl">{universes.financer.name}</h3>
             <p className="mt-3 max-w-2xl text-slate">{universes.financer.intro}</p>
             <ul className="mt-6 flex flex-wrap gap-2">
-              {['financer/credit-professionnel', 'financer/financement-materiel', 'financer/credit-immobilier', 'financer/regroupement-de-credits'].map((ref) => {
+              {['financer/credit-professionnel', 'financer/compte-courant-associe', 'financer/credit-immobilier', 'financer/regroupement-de-credits'].map((ref) => {
                 const offer = getOffer(ref);
                 const Icon = offerIcons[offer.slug];
                 return (
@@ -203,7 +206,7 @@ export default function HomePage() {
         </div>
       </Section>
 
-      <Section eyebrow="Notre démarche" title="Une méthode en quatre temps" intro="La même pour une décennale et pour une retraite." dark>
+      <Section eyebrow="Notre démarche" title="Audit, bilan, puis gestion de votre patrimoine" intro="Quatre temps, les mêmes pour chaque client." dark>
         <InfoGrid items={method} numbered onDark />
         <p className="mt-10" data-reveal>
           <Link href={cabinetPath('demarche')} className="btn-glass">
@@ -213,43 +216,23 @@ export default function HomePage() {
         </p>
       </Section>
 
-      {/* Le fondateur et le réseau. */}
-      <Section>
-        <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
-          <div data-reveal className="relative">
-            <span aria-hidden="true" className="absolute -top-5 -left-5 h-full w-full rounded-[2rem] border border-mist/60" />
-            <div className="relative aspect-[5/4] overflow-hidden rounded-[2rem] shadow-lift">
-              <Image src="/brand/portrait-fondateur.jpg" alt={`${site.founder.name}, fondateur du cabinet`} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover object-[40%_25%]" />
-            </div>
-            <p className="absolute -right-3 -bottom-5 flex items-center gap-3 rounded-2xl border border-line bg-paper px-5 py-3.5 text-sm shadow-lift sm:-right-6">
-              <BadgeCheck className="size-5 text-petrol" strokeWidth={1.6} aria-hidden="true" />
-              <span>
-                <span className="block font-semibold text-ink">Courtier en assurance</span>
-                <span className="block text-slate">ORIAS n° {site.legal.orias}</span>
-              </span>
-            </p>
+      {/* L'équipe et le réseau. */}
+      <Section eyebrow="L'équipe" title="Ceux qui vous accompagnent" intro={`Un cabinet à taille humaine, installé à ${site.baseCity}.`}>
+        <TeamGrid />
+        <div className="mt-12 grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:items-start">
+          <div data-reveal>
+            <BulletList items={['Une recommandation écrite et motivée avant toute signature', 'La nature de notre rémunération indiquée avant toute proposition', 'La liberté de ne rien changer si vos contrats conviennent']} />
+            <Todo>Portraits de Benjamin Ferreira et Julie Nicole, et quelques lignes de parcours pour chaque membre de l'équipe.</Todo>
           </div>
-
-          <div data-reveal style={delay(120)}>
-            <p className="eyebrow mb-4">Votre interlocuteur</p>
-            <h2 className="text-4xl sm:text-5xl">{site.founder.name}</h2>
-            <p className="mt-5 text-lg text-slate">
-              {site.founder.role}. Il étudie votre dossier, se déplace sur le chantier ou au domaine quand c'est utile, et reste votre interlocuteur de la première étude au sinistre.
-            </p>
-            <div className="mt-6">
-              <BulletList items={['Une recommandation écrite et motivée avant toute signature', 'La nature de sa rémunération indiquée avant toute proposition', 'La liberté de ne rien changer si vos contrats conviennent']} />
-            </div>
-            <Todo>Quelques lignes de parcours, et un portrait en haute définition.</Todo>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href={cabinetPath(site.founder.slug)} className="btn">
-                Faire connaissance
-                <ArrowRight className="size-4" aria-hidden="true" />
-              </Link>
-              <Link href={actions.booking.href} className="btn-outline">
-                <CalendarDays className="size-4.5" strokeWidth={1.8} aria-hidden="true" />
-                {actions.booking.label}
-              </Link>
-            </div>
+          <div data-reveal className="flex flex-wrap gap-3 lg:justify-end">
+            <Link href={cabinetPath('equipe')} className="btn">
+              Découvrir l'équipe
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+            <Link href={actions.booking.href} className="btn-outline">
+              <CalendarDays className="size-4.5" strokeWidth={1.8} aria-hidden="true" />
+              {actions.booking.label}
+            </Link>
           </div>
         </div>
 
@@ -262,8 +245,8 @@ export default function HomePage() {
               Plus de <span className="text-mist">{site.insurersCount} compagnies</span> comparées pour vous
             </p>
           </div>
-          <Link href={cabinetPath('compagnies-partenaires')} className="btn-glass relative">
-            En savoir plus
+          <Link href={cabinetPath('qui-sommes-nous')} className="btn-glass relative">
+            Découvrir le cabinet
             <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
         </div>

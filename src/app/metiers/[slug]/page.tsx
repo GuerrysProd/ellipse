@@ -7,9 +7,8 @@ import { PageHero } from '@/components/PageHero';
 import { Section } from '@/components/Section';
 import { tradeIcons } from '@/components/icons';
 import { photos, tradePhotos } from '@/content/images';
-import { simulatorPath } from '@/content/simulators';
 import { tradePath, trades } from '@/content/trades';
-import { offerCards } from '@/lib/links';
+import { offerCards, simulatorCards } from '@/lib/links';
 import { pageMetadata } from '@/lib/seo';
 
 interface Props {
@@ -23,7 +22,6 @@ export function generateStaticParams() {
 }
 
 const find = (slug: string) => trades.find((trade) => trade.slug === slug)!;
-const simulate = { href: simulatorPath('decennale'), label: 'Étudier ma décennale' };
 
 export async function generateMetadata({ params }: Props) {
   const trade = find((await params).slug);
@@ -45,7 +43,7 @@ export default async function Page({ params }: Props) {
         intro={trade.intro}
         photo={photos[tradePhotos[trade.slug]]}
       >
-        <Actions simulate={simulate} onDark />
+        <Actions onDark />
       </PageHero>
 
       <Section>
@@ -69,14 +67,14 @@ export default async function Page({ params }: Props) {
       </Section>
 
       <Section eyebrow="Nos solutions" title="Les assurances à prévoir">
-        <CardGrid items={offerCards(trade.offers)} />
+        <CardGrid items={[...offerCards(trade.offers), ...simulatorCards(['decennale'])]} />
       </Section>
 
       <Section eyebrow="Vos questions" title="Questions fréquentes" muted>
         <FaqList items={trade.faq} />
       </Section>
 
-      <CtaBand source={`metier:${trade.slug}:fin`} simulate={simulate} />
+      <CtaBand source={`metier:${trade.slug}:fin`} />
     </>
   );
 }

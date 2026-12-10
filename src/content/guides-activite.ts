@@ -42,7 +42,7 @@ export const guidesActivite: Guide[] = [
       "Le contrat doit être en place avant l'ouverture du chantier.",
       "Seules les activités inscrites sur l'attestation sont garanties.",
     ],
-    offers: ['proteger/decennale', 'proteger/rc-pro-batiment'],
+    offers: ['proteger/decennale'],
     simulator: 'decennale',
     faq: [
       { q: 'Un artisan qui ne fait que de la rénovation est-il concerné ?', a: "Oui, dès que les travaux touchent à la structure, à l'étanchéité ou à des équipements indissociables de l'ouvrage." },
@@ -91,7 +91,7 @@ export const guidesActivite: Guide[] = [
       'Signalez toute activité nouvelle avant de la pratiquer.',
       "Conservez vos attestations successives : elles serviront pendant dix ans.",
     ],
-    offers: ['proteger/decennale', 'proteger/assurance-btp'],
+    offers: ['proteger/decennale'],
     simulator: 'couverture-btp',
     faq: [
       { q: 'Peut-on ajouter une activité en cours d\'année ?', a: "Oui, par avenant. L'assureur peut demander des justificatifs d'expérience ou de qualification." },
@@ -140,7 +140,7 @@ export const guidesActivite: Guide[] = [
       "Ne résiliez qu'avec un accord écrit du nouvel assureur.",
       "Vérifiez la continuité des dates et des activités.",
     ],
-    offers: ['proteger/decennale', 'proteger/assurance-btp'],
+    offers: ['proteger/decennale'],
     simulator: 'decennale',
     faq: [
       { q: 'Peut-on changer en cours d\'année ?', a: "Seulement dans des cas précis : hausse de tarif non acceptée, changement de situation, ou accord de l'assureur." },
@@ -186,7 +186,7 @@ export const guidesActivite: Guide[] = [
       'Elle suit le bien en cas de revente pendant dix ans.',
       'Un dossier incomplet est la première cause de refus.',
     ],
-    offers: ['proteger/dommages-ouvrage', 'proteger/tous-risques-chantier'],
+    offers: ['proteger/dommages-ouvrage'],
     faq: [
       { q: 'Un particulier est-il sanctionné s\'il ne la souscrit pas ?', a: "Il n'encourt pas de sanction pénale lorsqu'il construit pour lui-même, mais il perd le préfinancement des réparations et s'expose à des difficultés à la revente." },
       { q: 'Combien coûte-t-elle ?', a: "La cotisation est calculée en pourcentage du coût de la construction et varie selon la nature du projet et la qualité du dossier." },
@@ -285,7 +285,7 @@ export const guidesActivite: Guide[] = [
       'Choisissez en connaissance de cause entre prix de revient et prix de vente.',
       'Vérifiez que la panne de froid est bien garantie.',
     ],
-    offers: ['proteger/stocks-de-vin', 'proteger/assurance-viticole'],
+    offers: ['proteger/assurance-viticole'],
     simulator: 'couverture-exploitation',
     faq: [
       { q: 'Les vieux millésimes sont-ils assurés à leur cote ?', a: "Seulement si le contrat le prévoit, par une valeur déclarée ou agréée. Sans cela, l'indemnisation suit la règle générale du contrat." },

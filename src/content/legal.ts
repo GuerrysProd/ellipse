@@ -41,7 +41,11 @@ export const legalPages: ContentPage[] = [
         paragraphs: ["Le cabinet n'est soumis à aucune obligation contractuelle de travailler exclusivement avec une ou plusieurs entreprises d'assurance. Aucune entreprise d'assurance ne détient de participation dans son capital, et il n'en détient aucune dans une entreprise d'assurance."],
       },
       { heading: 'Médiation', paragraphs: [`En cas de litige non résolu par le cabinet : ${site.legal.mediator}.`] },
-      { heading: 'Hébergement', todo: "Nom, adresse et téléphone de l'hébergeur du site." },
+      {
+        heading: 'Hébergement',
+        list: [`Site : ${site.legal.host}`, `Base de données : ${site.legal.database}`],
+        todo: "Téléphone des deux hébergeurs, demandé par la loi, et région d'hébergement de la base de données (Union européenne) : à confirmer.",
+      },
       { heading: 'Propriété intellectuelle', paragraphs: ["Les textes, outils et éléments graphiques du site sont la propriété du cabinet. Toute reproduction sans accord préalable est interdite."] },
       { heading: 'Crédits photographiques', paragraphs: [`Photographies issues de la banque d'images Unsplash : ${photoCredits.join(', ')}.`] },
       {
@@ -70,7 +74,7 @@ export const legalPages: ContentPage[] = [
       },
       { heading: 'Finalités', list: ['Vous recontacter et répondre à votre demande', 'Préparer une étude ou un rendez-vous', "Mesurer la fréquentation du site et l'améliorer"] },
       { heading: 'Base légale', paragraphs: ["Les mesures précontractuelles prises à votre demande, votre consentement pour être recontacté et pour la mesure d'audience, et les obligations légales applicables aux intermédiaires en assurance."] },
-      { heading: 'Destinataires', paragraphs: ["Le cabinet et ses prestataires techniques. Si vous donnez suite à une étude, les assureurs consultés pour établir une proposition. Vos données ne sont ni cédées ni revendues."] },
+      { heading: 'Destinataires', paragraphs: ["Le cabinet et ses prestataires techniques, dont ses hébergeurs : Hostinger pour le site, Supabase pour la base de données. Si vous donnez suite à une étude, les assureurs consultés pour établir une proposition. Vos données ne sont ni cédées ni revendues."] },
       { heading: 'Durée de conservation', todo: 'Durées à fixer par le cabinet : demandes sans suite, clients, documents contractuels.' },
       { heading: 'Vos droits', paragraphs: [`Vous pouvez accéder à vos données, les faire rectifier ou effacer, limiter leur traitement, vous y opposer et demander leur portabilité, en écrivant à ${site.email}. Vous pouvez aussi saisir la CNIL, www.cnil.fr.`] },
       { heading: 'Démarchage téléphonique', paragraphs: ["Le cabinet ne vous appelle que si vous l'avez demandé ou accepté. Vous pouvez retirer votre accord à tout moment."] },
@@ -82,11 +86,12 @@ export const legalPages: ContentPage[] = [
     title: 'Gestion des cookies',
     description: `Les cookies utilisés par le site ${site.name} et la manière de modifier vos choix.`,
     h1: 'Gestion des cookies',
-    intro: 'Le site fonctionne sans cookie publicitaire. Les seuls traceurs soumis à votre accord servent à mesurer la fréquentation.',
+    intro: "Le site fonctionne sans cookie publicitaire. Deux usages sont soumis à votre accord : l'agenda de prise de rendez-vous et la mesure de fréquentation.",
     sections: [
-      { heading: 'Cookies nécessaires', paragraphs: ["Ils assurent le fonctionnement du site et la mémorisation de vos choix. Ils ne nécessitent pas de consentement."] },
+      { heading: 'Cookies nécessaires', paragraphs: ["Ils assurent le fonctionnement du site. Votre choix sur les cookies est conservé dans votre navigateur pendant six mois, puis vous est redemandé. Ils ne nécessitent pas de consentement."] },
+      { heading: 'Agenda de prise de rendez-vous', paragraphs: ["L'agenda est fourni par Calendly, qui dépose ses propres cookies pour afficher les créneaux disponibles et enregistrer votre rendez-vous. Il ne s'affiche qu'avec votre accord. Sans cet accord, vous pouvez ouvrir l'agenda sur le site de Calendly, ou nous appeler."] },
       { heading: "Mesure d'audience", paragraphs: ["Ces traceurs ne sont déposés qu'avec votre accord. Ils servent à connaître les pages consultées et à améliorer le site."] },
-      { heading: 'Modifier vos choix', todo: 'Brancher ici le bouton du bandeau de consentement une fois celui-ci installé.' },
+      { heading: 'Modifier vos choix', paragraphs: ["À tout moment, avec le lien « Gérer les cookies » en bas de chaque page."] },
     ],
   },
   {

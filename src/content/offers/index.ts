@@ -32,7 +32,7 @@ export const universes: Record<Universe, UniverseInfo> = {
     path: '/proteger',
     tagline: "Aujourd'hui : votre activité, vos revenus, vos proches",
     intro:
-      "Les assurances qui permettent à une entreprise, une exploitation ou un foyer de tenir quand survient un sinistre, un arrêt de travail ou un litige.",
+      "La protection sociale et la protection des personnes, puis celle de l'activité : de quoi tenir face à un arrêt de travail, un accident ou un litige.",
     allLabel: 'Toutes les protections',
     labels: { audience: "À qui s'adresse-t-elle ?", coversEyebrow: 'Les garanties', covers: 'Ce que le contrat prévoit' },
   },
@@ -41,7 +41,7 @@ export const universes: Record<Universe, UniverseInfo> = {
     path: '/preparer',
     tagline: 'Demain : votre épargne, votre retraite, votre transmission',
     intro:
-      "Les contrats d'assurance qui servent à épargner, à compléter une retraite et à transmettre, pour le dirigeant comme pour le particulier.",
+      "Épargner, investir, préparer sa retraite et transmettre : la gestion du patrimoine du dirigeant comme du particulier.",
     allLabel: 'Toutes les solutions',
     labels: { audience: "À qui s'adresse cette solution ?", coversEyebrow: 'Le fonctionnement', covers: 'Ce que le contrat prévoit' },
   },

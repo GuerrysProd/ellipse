@@ -7,7 +7,7 @@ const DOCUMENTS = [
   'Extrait Kbis ou avis de situation INSEE',
   "Diplômes ou justificatifs d'expérience dans le métier",
   "Chiffre d'affaires réalisé ou prévisionnel, réparti par activité",
-  "Attestation d'assurance en cours et relevé de sinistralité, si vous êtes déjà assuré",
+  "Attestation d'assurance en cours et historique fourni par votre assureur, si vous êtes déjà assuré",
 ];
 
 /** Nombre de mois avant la prochaine échéance (0 = ce mois-ci). */
@@ -88,8 +88,8 @@ export const activite: Simulator[] = [
             ],
           },
           {
-            id: 'sinistres',
-            label: 'Sinistres déclarés sur les 5 dernières années',
+            id: 'declarations',
+            label: 'Dommages déclarés à votre assureur sur les 5 dernières années',
             type: 'radio',
             options: [
               { value: '0', label: 'Aucun' },
@@ -110,15 +110,15 @@ export const activite: Simulator[] = [
     compute(values) {
       const metier = str(values, 'metier');
       const situation = str(values, 'situation');
-      const sinistres = Number(str(values, 'sinistres'));
+      const declarations = Number(str(values, 'declarations'));
       const anciennete = str(values, 'anciennete');
       const sousTraitance = str(values, 'sousTraitance') === 'oui';
       const echeance = Number(str(values, 'echeance'));
 
       let complexity = 0;
       if (situation === 'resilie') complexity += 2;
-      if (sinistres >= 2) complexity += 2;
-      else if (sinistres === 1) complexity += 1;
+      if (declarations >= 2) complexity += 2;
+      else if (declarations === 1) complexity += 1;
       if (anciennete === 'creation') complexity += 1;
       if (metier === 'couverture') complexity += 1;
 
@@ -129,7 +129,7 @@ export const activite: Simulator[] = [
       if (metier === 'couverture') points.push("Couverture et étanchéité font l'objet d'une tarification à part. La description précise de vos techniques pèse sur le tarif.");
       if (metier === 'terrassement') points.push("Précisez si vous réalisez des réseaux enterrés ou des travaux en sous-œuvre : ces activités doivent figurer sur l'attestation.");
       if (situation === 'resilie') points.push("Après une résiliation, le motif compte plus que le fait lui-même. Un dossier régularisé et expliqué trouve le plus souvent preneur.");
-      if (sinistres >= 1) points.push("Préparez pour chaque sinistre la cause, le montant et ce que vous avez changé depuis. Un sinistre expliqué pèse moins qu'un sinistre découvert.");
+      if (declarations >= 1) points.push("Préparez pour chaque dommage déclaré la cause, le montant et ce que vous avez changé depuis. Un incident expliqué pèse moins qu'un incident découvert.");
       if (sousTraitance) points.push("Déclarez la part du chiffre d'affaires sous-traitée et conservez l'attestation décennale de chaque sous-traitant.");
       if (echeance >= 1 && echeance <= 12 && situation === 'assure') {
         const delay = monthsUntil(echeance);
@@ -162,14 +162,14 @@ export const activite: Simulator[] = [
     },
     explain: [
       { heading: "Ce que fait cet outil", text: "Il reproduit les premières questions qu'un assureur se pose en ouvrant un dossier décennale : le métier, l'expérience, le volume d'activité, l'historique. Il en tire une lecture de votre dossier et la liste des pièces à préparer." },
-      { heading: 'Pourquoi il ne donne pas de prix', text: "Deux maçons au même chiffre d'affaires peuvent payer du simple au double selon leur expérience, leurs techniques et leurs sinistres. Un prix affiché en ligne serait faux dans la plupart des cas." },
+      { heading: 'Pourquoi il ne donne pas de prix', text: "Deux maçons au même chiffre d'affaires peuvent payer du simple au double selon leur expérience, leurs techniques et leur historique. Un prix affiché en ligne serait faux dans la plupart des cas." },
     ],
     limits: ["Il ne remplace pas l'étude auprès des assureurs.", "Il ne vérifie pas la définition exacte de vos activités, qui se fait sur pièces."],
     faq: [
       { q: 'Combien de temps faut-il pour obtenir une attestation ?', a: "Quand le dossier est complet, quelques jours suffisent le plus souvent. Les dossiers en création ou résiliés demandent davantage d'échanges." },
       { q: "L'étude m'engage-t-elle ?", a: "Non. Vous recevez un comparatif et vous décidez." },
     ],
-    offers: ['proteger/decennale', 'proteger/rc-pro-batiment', 'proteger/assurance-btp'],
+    offers: ['proteger/decennale'],
   },
 
   {
@@ -282,7 +282,7 @@ export const activite: Simulator[] = [
       { q: 'Que faire avec ce résultat ?', a: "L'apporter à un audit gratuit, avec vos contrats : nous vérifions point par point ce qui est réellement garanti." },
       { q: 'Un score élevé suffit-il ?', a: "Il indique que les contrats existent. Il reste à s'assurer qu'ils correspondent à votre activité actuelle." },
     ],
-    offers: ['proteger/assurance-btp', 'proteger/rc-pro-batiment', 'proteger/engins-de-chantier'],
+    offers: ['proteger/decennale', 'proteger/engins-de-chantier'],
   },
 
   {
@@ -371,7 +371,7 @@ export const activite: Simulator[] = [
       { q: 'Quel rendement indiquer ?', a: "Votre rendement moyen des dernières années, hors année exceptionnelle. Le contrat retient une référence calculée selon ses propres règles." },
       { q: 'Le calcul vaut-il pour d\'autres cultures ?', a: "Le principe est le même. Remplacez simplement les hectolitres par votre unité de production." },
     ],
-    offers: ['proteger/aleas-climatiques', 'proteger/assurance-viticole', 'proteger/perte-exploitation'],
+    offers: ['proteger/aleas-climatiques', 'proteger/assurance-viticole'],
   },
 
   {
@@ -481,7 +481,7 @@ export const activite: Simulator[] = [
       };
     },
     explain: [
-      { heading: 'Pourquoi un diagnostic', text: "Sur une exploitation, les contrats s'ajoutent au fil des investissements, souvent chez des assureurs différents. Les doublons coûtent cher et les manques se découvrent au sinistre." },
+      { heading: 'Pourquoi un diagnostic', text: "Sur une exploitation, les contrats s'ajoutent au fil des investissements, souvent chez des assureurs différents. Les doublons coûtent cher et les manques se découvrent le jour où l'on en a besoin." },
       { heading: 'Le sujet des valeurs', text: "Un bâtiment agrandi, une cuverie renouvelée ou un stock mieux valorisé changent les capitaux à assurer. C'est le premier point que nous vérifions sur place." },
     ],
     limits: ["Il ne lit pas vos contrats.", "Il n'évalue pas vos bâtiments ni votre stock."],
@@ -489,7 +489,7 @@ export const activite: Simulator[] = [
       { q: 'Le diagnostic convient-il à un GAEC ?', a: "Oui. Les contrats sont alors souscrits par la société, et la prévoyance par chaque associé." },
       { q: 'Que faire ensuite ?', a: "Un audit sur place, gratuit, pour confronter les contrats à la réalité de l'exploitation." },
     ],
-    offers: ['proteger/assurance-viticole', 'proteger/assurance-agricole', 'proteger/multirisque-exploitation'],
+    offers: ['proteger/assurance-viticole', 'proteger/assurance-agricole'],
   },
 
   {
@@ -498,7 +498,7 @@ export const activite: Simulator[] = [
     tagline: "Ce que coûterait un arrêt d'activité",
     title: "Simulateur perte d'exploitation : marge à assurer",
     description:
-      "Calculez la marge brute que votre entreprise perdrait après un sinistre, selon la durée d'arrêt, et la période d'indemnisation à prévoir.",
+      "Calculez la marge brute que votre entreprise perdrait après un incendie ou un dégât des eaux, selon la durée d'arrêt, et la période d'indemnisation à prévoir.",
     h1: "Simulateur perte d'exploitation",
     intro: "Chiffrez ce qu'un arrêt de plusieurs mois coûterait à votre entreprise, une fois les biens remboursés.",
     steps: [
@@ -576,7 +576,7 @@ export const activite: Simulator[] = [
       { q: 'Où trouver mon taux de marge brute ?', a: "Dans votre compte de résultat, ou auprès de votre expert-comptable. À défaut, une estimation suffit pour un premier ordre de grandeur." },
       { q: 'Quelle durée d\'arrêt retenir ?', a: "Celle qu'il faudrait pour reconstruire ou remplacer l'outil dont dépend votre activité, délais administratifs compris." },
     ],
-    offers: ['proteger/perte-exploitation', 'proteger/multirisque-professionnelle', 'proteger/homme-cle'],
+    offers: ['proteger/prevoyance'],
   },
 
   {
@@ -656,6 +656,6 @@ export const activite: Simulator[] = [
       { q: 'Plusieurs personnes peuvent-elles être assurées ?', a: "Oui, chacune par un contrat, pour un capital correspondant à sa contribution." },
       { q: 'Le capital est-il imposable ?', a: "En règle générale oui, lorsque les cotisations ont été déduites. Le point est à valider avec votre expert-comptable." },
     ],
-    offers: ['proteger/homme-cle', 'preparer/protection-des-associes', 'proteger/prevoyance'],
+    offers: ['proteger/prevoyance'],
   },
 ];

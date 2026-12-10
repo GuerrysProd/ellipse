@@ -1,6 +1,7 @@
 import { BadgeCheck } from 'lucide-react';
 import type { CSSProperties } from 'react';
 import { Actions } from '@/components/Actions';
+import { Todo } from '@/components/Todo';
 import { BulletList, CardGrid, InfoGrid } from '@/components/Cards';
 import { CtaBand } from '@/components/CtaBand';
 import { FaqList } from '@/components/FaqList';
@@ -12,7 +13,6 @@ import { Section } from '@/components/Section';
 import { offerPhoto } from '@/content/images';
 import { offerPath, universes } from '@/content/offers';
 import { creditNotices } from '@/content/offers/financer';
-import { simulatorPath } from '@/content/simulators';
 import { site } from '@/content/site';
 import type { Offer } from '@/content/types';
 import { guideCardsFor, offerCards, simulatorCards } from '@/lib/links';
@@ -22,7 +22,6 @@ import { serviceSchema } from '@/lib/schema';
 export function OfferTemplate({ offer }: { offer: Offer }) {
   const universe = universes[offer.universe];
   const path = offerPath(offer);
-  const simulate = offer.simulator ? { href: simulatorPath(offer.simulator), label: 'Simuler ma situation' } : undefined;
   const further = [...(offer.simulator ? simulatorCards([offer.simulator]) : []), ...offerCards(offer.related), ...guideCardsFor(`${offer.universe}/${offer.slug}`)];
 
   return (
@@ -39,7 +38,7 @@ export function OfferTemplate({ offer }: { offer: Offer }) {
         intro={offer.intro}
         photo={offerPhoto(offer.slug, offer.group)}
       >
-        <Actions simulate={simulate} onDark />
+        <Actions onDark />
       </PageHero>
 
       <Section>
@@ -55,6 +54,7 @@ export function OfferTemplate({ offer }: { offer: Offer }) {
               <p className="eyebrow mb-3">Notre rôle</p>
               <h2 className="text-2xl sm:text-3xl">Ce que fait le cabinet</h2>
               <p className="mt-4">{offer.role}</p>
+              {offer.todo && <Todo>{offer.todo}</Todo>}
               <p className="mt-5 flex items-start gap-3 text-sm text-slate">
                 <BadgeCheck className="mt-0.5 size-5 shrink-0 text-petrol" strokeWidth={1.6} aria-hidden="true" />
                 <span>
@@ -71,7 +71,7 @@ export function OfferTemplate({ offer }: { offer: Offer }) {
         </div>
       </Section>
 
-      <Section eyebrow={universe.labels.coversEyebrow} title={universe.labels.covers} muted>
+      <Section eyebrow={universe.labels.coversEyebrow} title={offer.coversTitle ?? universe.labels.covers} muted>
         <InfoGrid items={offer.covers} />
       </Section>
 
@@ -111,7 +111,7 @@ export function OfferTemplate({ offer }: { offer: Offer }) {
         )}
       </Section>
 
-      <CtaBand source={`offre:${offer.slug}:fin`} simulate={simulate} />
+      <CtaBand source={`offre:${offer.slug}:fin`} />
     </>
   );
 }

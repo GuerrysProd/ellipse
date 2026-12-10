@@ -9,7 +9,7 @@ export const site = {
   // Signature du cabinet, telle qu'elle figure sur sa charte graphique.
   tagline: "Nous vous protégeons aujourd'hui pour préparer demain",
   description:
-    "Courtier indépendant en assurance à Chalon-sur-Saône : artisans du bâtiment, vignerons, agriculteurs, dirigeants et particuliers, dans un rayon de 100 km.",
+    "Gestion de patrimoine et courtage en assurance à Chalon-sur-Saône : transmission, fiscalité, protection, retraite et épargne des indépendants, chefs d'entreprise, agriculteurs et particuliers, dans un rayon de 100 km.",
 
   founder: {
     name: 'Yoann Janet',
@@ -17,9 +17,11 @@ export const site = {
     slug: 'yoann-janet',
   },
 
-  phone: { display: '06 14 70 75 20', e164: '+33614707520' },
+  phone: { display: '03 85 93 37 64', e164: '+33385933764' },
   email: 'yoann.janet@ellipsefrance.com',
   bookingUrl: 'https://calendly.com/yoann-janet-ellipsefrance',
+  // Type de rendez-vous ouvert directement dans l'agenda (« Audit patrimonial » sur Calendly). Si son adresse change sur Calendly, la changer ici.
+  bookingEvent: 'https://calendly.com/yoann-janet-ellipsefrance/30min',
 
   // À COMPLÉTER : adresse affichable et horaires. Omis des données structurées tant qu'ils sont vides.
   address: { streetAddress: '', postalCode: '', addressLocality: 'Chalon-sur-Saône', addressCountry: 'FR' },
@@ -42,8 +44,9 @@ export const site = {
     mediator: "La Médiation de l'Assurance, TSA 50110, 75441 Paris Cedex 09, www.mediation-assurance.org",
     // À COMPLÉTER : catégorie d'immatriculation à l'ORIAS pour l'intermédiation en crédit (univers « Financer »).
     creditStatus: '',
-    // À COMPLÉTER : hébergeur du site et directeur de la publication.
-    host: '',
+    // Hébergeurs, d'après leurs conditions générales (décembre 2026). Aucun des deux n'y publie de numéro de téléphone.
+    host: 'Hostinger International Limited, 61 Lordou Vironos Street, 6023 Larnaca, Chypre (www.hostinger.fr)',
+    database: 'Supabase Pte. Ltd., 65 Chulia Street #38-02/03, OCBC Centre, Singapour 049513 (supabase.com)',
     publisher: 'Yoann Janet',
   },
 

@@ -6,6 +6,48 @@ const transmission = 'Transmission';
 
 export const preparer: Offer[] = [
   {
+    slug: 'scpi',
+    universe: 'preparer',
+    group: epargne,
+    highlight: true,
+    coversTitle: 'Comment fonctionne une SCPI',
+    name: 'SCPI',
+    tagline: "L'immobilier, sans la gestion",
+    title: "SCPI : investir dans l'immobilier sans le gérer",
+    description:
+      "SCPI : principe, revenus, frais, risques et façons d'investir (comptant, à crédit, en assurance-vie). Un accompagnement patrimonial à Chalon-sur-Saône.",
+    h1: 'SCPI',
+    intro:
+      "Une société civile de placement immobilier achète et gère des bureaux, des commerces, des entrepôts ou des logements. En achetant des parts, vous percevez une part des loyers sans vous occuper des locataires ni des travaux.",
+    audience: [
+      'Épargnants qui cherchent des revenus complémentaires réguliers',
+      "Chefs d'entreprise et indépendants qui diversifient leur patrimoine hors de leur société",
+      'Investisseurs qui préparent leur retraite sur un horizon long',
+    ],
+    covers: [
+      { name: 'Des revenus réguliers', text: "Les loyers encaissés par la société sont reversés aux associés après frais, en général chaque trimestre. Ils ne sont pas garantis." },
+      { name: "Plusieurs façons d'investir", text: "Comptant, à crédit, en nue-propriété, ou au sein d'un contrat d'assurance-vie ou de capitalisation. Chaque voie a sa propre fiscalité." },
+      { name: 'Un placement de long terme', text: "Les frais d'entrée se rentabilisent sur plusieurs années. La revente des parts dépend de la demande et peut prendre du temps." },
+      { name: 'Un risque de perte en capital', text: "La valeur des parts suit celle de l'immobilier détenu. Ni le capital ni les revenus ne sont garantis." },
+    ],
+    checks: [
+      'Quels sont les frais de souscription et de gestion ?',
+      "Quel est le taux d'occupation des immeubles, et la diversité des locataires ?",
+      "Quelle fiscalité s'applique à vos revenus selon la façon d'investir ?",
+      'Comment se passe la revente des parts, et dans quels délais ?',
+    ],
+    role:
+      "Nous examinons la place de l'immobilier dans votre patrimoine, la façon d'investir la plus cohérente avec votre fiscalité et votre horizon, puis la sélection des sociétés.",
+    todo:
+      "Recommander des parts de SCPI détenues en direct suppose en principe le statut de conseiller en investissements financiers. Sans ce statut, le cabinet ne peut proposer les SCPI qu'au sein d'un contrat d'assurance-vie ou de capitalisation. Statut à confirmer avant la mise en ligne.",
+    faq: [
+      { q: 'Les revenus sont-ils garantis ?', a: "Non. Ils dépendent des loyers encaissés et peuvent baisser, comme la valeur des parts." },
+      { q: 'Combien de temps conserver ses parts ?', a: "Une SCPI se conçoit sur un horizon long, en raison des frais d'entrée. La durée conseillée figure dans la documentation de chaque société." },
+      { q: 'SCPI en direct ou en assurance-vie ?', a: "En direct, les revenus relèvent en principe de la fiscalité des revenus fonciers. Dans un contrat d'assurance-vie, ils restent dans le contrat et suivent sa fiscalité, avec un choix de sociétés plus restreint." },
+    ],
+    related: ['preparer/assurance-vie', 'preparer/contrat-luxembourgeois', 'preparer/bilan-patrimonial'],
+  },
+  {
     slug: 'assurance-vie',
     universe: 'preparer',
     group: epargne,
@@ -44,10 +86,49 @@ export const preparer: Offer[] = [
     related: ['preparer/per', 'preparer/transmission', 'preparer/contrat-de-capitalisation'],
   },
   {
+    slug: 'contrat-luxembourgeois',
+    universe: 'preparer',
+    group: epargne,
+    name: 'Contrat luxembourgeois',
+    tagline: "L'assurance-vie avec une protection renforcée",
+    title: "Contrat d'assurance-vie luxembourgeois : fonctionnement et intérêt",
+    description:
+      "Contrat d'assurance-vie luxembourgeois : protection des avoirs, choix des supports, devises, mobilité. Pour qui, et dans quels cas ? Accompagnement à Chalon-sur-Saône.",
+    h1: 'Contrat luxembourgeois',
+    intro:
+      "Un contrat d'assurance-vie souscrit auprès d'un assureur établi au Luxembourg. Il fonctionne comme une assurance-vie, avec deux différences qui comptent pour un patrimoine important : la protection des avoirs et l'étendue des supports accessibles.",
+    audience: [
+      "Épargnants qui disposent d'un patrimoine financier important",
+      'Familles susceptibles de changer de pays de résidence',
+      "Chefs d'entreprise qui préparent une cession ou une transmission",
+    ],
+    covers: [
+      { name: 'Le triangle de sécurité', text: "Les avoirs sont déposés auprès d'une banque dépositaire, distincte de l'assureur et contrôlée par le régulateur luxembourgeois." },
+      { name: 'Le super-privilège', text: "Si l'assureur faisait défaut, les souscripteurs passeraient avant ses autres créanciers sur les actifs qui représentent leurs contrats." },
+      { name: 'Un large choix de supports', text: "Fonds externes, fonds dédiés, plusieurs devises : l'offre dépend de l'assureur et du montant investi." },
+      { name: 'La fiscalité de votre pays', text: "Pour un résident français, le contrat suit en principe la fiscalité française de l'assurance-vie." },
+    ],
+    checks: [
+      "Quel montant minimum l'assureur demande-t-il ?",
+      "Quels frais s'ajoutent à ceux d'un contrat français ?",
+      'Quels supports et quelles devises sont réellement accessibles ?',
+      "Comment le contrat s'intègre-t-il à votre transmission ?",
+    ],
+    role:
+      "Nous vérifions que le contrat apporte un avantage réel dans votre situation, comparons les assureurs accessibles et organisons sa place à côté de vos contrats existants.",
+    todo: "Les assureurs luxembourgeois accessibles par le cabinet ou son réseau, et le montant minimum qu'ils pratiquent.",
+    faq: [
+      { q: 'Faut-il déclarer le contrat ?', a: "Oui. Un contrat d'assurance-vie souscrit à l'étranger se déclare chaque année avec la déclaration de revenus." },
+      { q: 'La fiscalité est-elle plus avantageuse ?', a: "Non. Pour un résident français, elle est en principe la même qu'en France. L'intérêt tient à la protection des avoirs et au choix des supports." },
+      { q: 'À partir de quel montant ?', a: "Chaque assureur fixe son propre minimum, souvent élevé. Le contrat se justifie surtout pour un patrimoine financier important." },
+    ],
+    related: ['preparer/assurance-vie', 'preparer/scpi', 'preparer/transmission'],
+  },
+  {
     slug: 'per',
     universe: 'preparer',
     group: epargne,
-    name: "Plan d'épargne retraite",
+    name: "Plan d'épargne retraite (PER)",
     tagline: 'Préparer sa retraite, réduire son impôt',
     title: 'PER : plan d\'épargne retraite pour dirigeants et particuliers',
     description:
@@ -79,121 +160,7 @@ export const preparer: Offer[] = [
       { q: 'Que deviennent mes anciens contrats Madelin ou PERP ?', a: "Ils peuvent être transférés vers un PER. Il faut comparer les frais et les garanties avant de le faire." },
     ],
     simulator: 'per',
-    related: ['preparer/retraite-dirigeant', 'preparer/assurance-vie', 'preparer/bilan-patrimonial'],
-  },
-  {
-    slug: 'retraite-dirigeant',
-    universe: 'preparer',
-    group: epargne,
-    name: 'Retraite du dirigeant',
-    tagline: "Combler l'écart avec ses revenus",
-    title: 'Retraite du dirigeant et de l\'indépendant',
-    description:
-      "Retraite des dirigeants, artisans, exploitants et indépendants : mesurer l'écart avec ses revenus et le combler. Étude par un courtier à Chalon-sur-Saône.",
-    h1: 'Retraite du dirigeant',
-    intro:
-      "La pension d'un indépendant représente souvent une faible part de ses derniers revenus. Plus on mesure cet écart tôt, moins l'effort d'épargne pour le combler est lourd.",
-    audience: [
-      'Artisans, commerçants et exploitants agricoles',
-      'Gérants majoritaires et présidents de société',
-      'Dirigeants qui comptent sur la vente de leur entreprise pour leur retraite',
-    ],
-    covers: [
-      { name: 'Le point de départ', text: "Lecture de votre relevé de carrière et estimation de vos pensions obligatoires." },
-      { name: 'Les enveloppes personnelles', text: "PER individuel et assurance-vie, selon votre fiscalité et votre besoin de disponibilité." },
-      { name: "Les solutions par l'entreprise", text: "Contrats de retraite financés par la société, pour le dirigeant et éventuellement les salariés." },
-      { name: 'La sortie', text: "Rente, capital ou revenus réguliers : le choix se prépare plusieurs années avant le départ." },
-    ],
-    checks: [
-      "Tous vos trimestres sont-ils bien reportés sur votre relevé de carrière ?",
-      "Votre retraite dépend-elle trop de la valeur de revente de l'entreprise ?",
-      'Votre conjoint est-il protégé en cas de décès avant ou après la retraite ?',
-    ],
-    role:
-      "Nous partons de votre relevé de carrière, chiffrons le complément visé et comparons les contrats de retraite de plusieurs assureurs.",
-    faq: [
-      { q: 'À quel âge commencer ?', a: "Le plus tôt possible : le même complément coûte beaucoup moins cher par mois quand il est préparé sur vingt ans plutôt que sur dix." },
-      { q: 'Vaut-il mieux épargner à titre personnel ou via la société ?', a: "Cela dépend de votre statut, de votre rémunération et de la fiscalité de l'entreprise. Les deux se combinent souvent." },
-      { q: 'La vente de mon entreprise suffira-t-elle ?', a: "C'est un pari sur un seul actif, dont la valeur dépend du marché le jour de la vente. Une épargne construite en parallèle réduit ce risque." },
-    ],
-    simulator: 'retraite',
-    related: ['preparer/per', 'preparer/assurance-vie', 'proteger/prevoyance'],
-  },
-  {
-    slug: 'epargne-projets',
-    universe: 'preparer',
-    group: epargne,
-    name: 'Épargne et projets',
-    tagline: 'Études des enfants, achat, précaution',
-    title: 'Épargner pour ses projets : par où commencer',
-    description:
-      "Organiser son épargne par objectifs : précaution, projets à moyen terme, long terme. Comparatif de contrats d'assurance-vie par un courtier à Chalon-sur-Saône.",
-    h1: 'Épargne et projets',
-    intro:
-      "Une épargne bien rangée commence par des objectifs datés : ce dont vous pouvez avoir besoin demain, dans cinq ans, dans vingt ans. Le choix du contrat vient ensuite.",
-    audience: [
-      'Familles qui préparent les études des enfants ou un achat immobilier',
-      'Indépendants aux revenus irréguliers',
-      'Épargnants dont tout repose sur des livrets',
-    ],
-    covers: [
-      { name: 'La précaution', text: "Quelques mois de dépenses, disponibles immédiatement, hors de tout contrat." },
-      { name: 'Les projets à moyen terme', text: "Des supports prudents au sein d'une assurance-vie, pour un besoin à échéance connue." },
-      { name: 'Le long terme', text: "Une part plus dynamique, pour les sommes dont vous n'aurez pas besoin avant dix ans." },
-      { name: 'Les versements programmés', text: "Un montant régulier, modifiable et suspendable, qui lisse les points d'entrée." },
-    ],
-    checks: [
-      'Votre épargne de précaution est-elle constituée avant tout placement ?',
-      'Chaque somme placée a-t-elle un horizon ?',
-      'Les versements programmés peuvent-ils être suspendus sans frais ?',
-    ],
-    role:
-      "Nous vous aidons à dater vos objectifs, puis nous comparons les contrats d'assurance-vie adaptés. Nous n'intervenons que sur des contrats d'assurance.",
-    faq: [
-      { q: 'Combien garder en épargne de précaution ?', a: "Un repère courant est de trois à six mois de dépenses, davantage quand les revenus sont irréguliers." },
-      { q: 'Peut-on ouvrir un contrat pour un enfant ?', a: "Oui, une assurance-vie peut être ouverte au nom d'un mineur, avec l'accord de ses représentants légaux." },
-      { q: 'Faut-il attendre d\'avoir une somme importante ?', a: "Non. De nombreux contrats acceptent des versements programmés modestes." },
-    ],
-    simulator: 'assurance-vie',
-    related: ['preparer/assurance-vie', 'preparer/per', 'preparer/bilan-patrimonial'],
-  },
-  {
-    slug: 'immobilier-en-assurance-vie',
-    universe: 'preparer',
-    group: epargne,
-    name: "Immobilier en unités de compte",
-    tagline: 'SCPI et supports immobiliers dans un contrat',
-    title: 'SCPI et immobilier en assurance-vie',
-    description:
-      "Détenir de l'immobilier professionnel dans un contrat d'assurance-vie : SCPI et supports immobiliers en unités de compte, avantages, frais et risques.",
-    h1: "L'immobilier dans un contrat d'assurance-vie",
-    intro:
-      "Certains contrats permettent d'investir dans l'immobilier professionnel par l'intermédiaire d'unités de compte. On y accède sans gérer de bien, mais sans garantie en capital.",
-    audience: [
-      "Épargnants qui veulent de l'immobilier sans gestion locative",
-      'Détenteurs de contrats investis uniquement en fonds en euros',
-      'Dirigeants déjà très exposés à l\'immobilier de leur entreprise, qui cherchent à diversifier autrement',
-    ],
-    covers: [
-      { name: 'Les supports', text: "Parts de SCPI et autres fonds immobiliers, référencés par l'assureur dans le contrat." },
-      { name: 'Les revenus', text: "Ils sont réinvestis dans le contrat et suivent la fiscalité de l'assurance-vie." },
-      { name: 'La liquidité', text: "Elle est assurée par l'assureur dans les conditions du contrat, ce qui la rend plus simple qu'en direct." },
-      { name: 'Les frais', text: "Frais d'entrée du support et frais de gestion du contrat s'additionnent." },
-    ],
-    checks: [
-      "L'horizon de placement est-il d'au moins huit à dix ans ?",
-      'Quelle part de votre épargne est déjà exposée à l\'immobilier ?',
-      'Avez-vous lu le document d\'information de chaque support ?',
-    ],
-    role:
-      "Nous comparons les contrats d'assurance-vie qui référencent ces supports. Nous ne commercialisons pas de parts en direct et ne sommes pas conseiller en investissements financiers. Ces supports présentent un risque de perte en capital.",
-    faq: [
-      { q: 'Le capital est-il garanti ?', a: "Non. La valeur des parts peut baisser, et les revenus ne sont pas garantis." },
-      { q: 'Quelle différence avec un achat en direct ?', a: "Dans un contrat, les revenus ne sont pas imposés chaque année et la revente est plus simple. En contrepartie, le choix de supports est limité et des frais de contrat s'ajoutent." },
-      { q: 'Quelle part y consacrer ?', a: "Une part minoritaire, à définir selon votre patrimoine global et votre exposition immobilière existante." },
-    ],
-    simulator: 'assurance-vie',
-    related: ['preparer/assurance-vie', 'preparer/bilan-patrimonial', 'preparer/epargne-projets'],
+    related: ['preparer/assurance-vie', 'preparer/bilan-patrimonial'],
   },
   {
     slug: 'contrat-de-capitalisation',
@@ -269,45 +236,46 @@ export const preparer: Offer[] = [
       { q: 'Quel est le risque ?', a: "Il dépend des supports. La part destinée à l'exploitation ne doit jamais être exposée à un risque de perte." },
     ],
     simulator: 'tresorerie',
-    related: ['preparer/contrat-de-capitalisation', 'proteger/perte-exploitation', 'preparer/retraite-dirigeant'],
+    related: ['preparer/contrat-de-capitalisation', 'preparer/per'],
   },
   {
-    slug: 'protection-des-associes',
+    slug: 'indemnites-fin-de-carriere',
     universe: 'preparer',
     group: entreprise,
-    name: 'Protection des associés',
-    tagline: "Si l'un des associés disparaît",
-    title: 'Garantie croisée entre associés',
+    name: 'Indemnités de fin de carrière',
+    tagline: 'Anticiper les départs à la retraite des salariés',
+    title: 'Indemnités de fin de carrière : financer les départs à la retraite des salariés',
     description:
-      "Garantie croisée entre associés : financer le rachat des parts en cas de décès ou d'invalidité d'un associé. Étude par un courtier en assurance.",
-    h1: 'Protection des associés',
+      "Indemnités de fin de carrière : obligation de l'employeur, calcul, contrat d'assurance pour les préfinancer. Accompagnement des entreprises à Chalon-sur-Saône.",
+    h1: 'Indemnités de fin de carrière',
     intro:
-      "Au décès d'un associé, ses parts reviennent à ses héritiers. Les associés restants veulent en général les racheter, et les héritiers être payés : encore faut-il en avoir les moyens.",
+      "Quand un salarié part à la retraite, l'entreprise lui verse une indemnité prévue par le Code du travail ou par la convention collective. Un contrat d'assurance permet de la constituer progressivement, plutôt que de la payer en une fois.",
     audience: [
-      'Sociétés à deux ou trois associés actifs',
-      'GAEC, EARL et sociétés familiales viticoles',
-      'Associés liés par un pacte ou une clause d\'agrément',
+      'Entreprises qui emploient des salariés proches de la retraite',
+      'Dirigeants qui veulent lisser une charge prévisible',
+      "Sociétés en préparation de cession, dont l'engagement pèse sur la valorisation",
     ],
     covers: [
-      { name: 'Le principe', text: "Chaque associé est assuré, et le capital sert à racheter ses parts s'il décède ou devient invalide." },
-      { name: 'Le montage', text: "Souscription croisée entre associés ou par la société, à articuler avec les statuts et le pacte." },
-      { name: 'La valeur assurée', text: "Fondée sur la valeur des parts, à réviser régulièrement." },
-      { name: 'Les héritiers', text: "Ils reçoivent le prix de cession, sans avoir à entrer dans la société." },
+      { name: "L'engagement de l'entreprise", text: "Son montant dépend de l'ancienneté du salarié, de son salaire et de la convention collective applicable." },
+      { name: 'Un fonds constitué progressivement', text: "L'entreprise verse des cotisations sur un contrat collectif. Le fonds sert à payer les indemnités au moment des départs." },
+      { name: 'Un traitement fiscal spécifique', text: "Les cotisations versées au contrat peuvent être déductibles du résultat, dans les conditions prévues par la loi." },
+      { name: 'Une charge lissée', text: "Le coût des départs ne pèse plus sur un seul exercice, et la trésorerie est préservée." },
     ],
     checks: [
-      "Les statuts prévoient-ils le rachat des parts et la méthode d'évaluation ?",
-      'Le capital assuré suit-il la valeur de l\'entreprise ?',
-      'Le montage a-t-il été validé par votre avocat ou votre notaire ?',
+      "Quel est le montant de l'engagement aujourd'hui, salarié par salarié ?",
+      'Quelle convention collective s\'applique, et que prévoit-elle ?',
+      'Comment le fonds est-il placé, et avec quelle garantie ?',
+      "Que devient le fonds si un salarié quitte l'entreprise avant la retraite ?",
     ],
     role:
-      "Nous mettons en place les contrats d'assurance, en lien avec le notaire ou l'avocat qui rédige le pacte. Nous n'intervenons pas sur la rédaction juridique.",
+      "Nous chiffrons votre engagement avec votre expert-comptable, puis comparons les contrats sur la gestion du fonds, leurs frais et leur souplesse.",
+    todo: "Texte de travail, à valider par le cabinet.",
     faq: [
-      { q: 'Est-ce la même chose que l\'homme-clé ?', a: "Non. L'homme-clé indemnise l'entreprise pour sa perte d'activité. La garantie croisée finance le rachat des parts." },
-      { q: 'Faut-il un pacte d\'associés ?', a: "C'est fortement recommandé : l'assurance apporte les fonds, le pacte fixe les règles du rachat." },
-      { q: 'Et dans une société familiale ?', a: "Le mécanisme est le même. Il évite que la transmission de l'exploitation dépende de la capacité d'emprunt des enfants qui restent." },
+      { q: "L'indemnité est-elle obligatoire ?", a: "Oui, pour un salarié qui part volontairement à la retraite et remplit les conditions d'ancienneté. Son montant minimum est fixé par la loi ou par la convention collective." },
+      { q: "Faut-il un contrat d'assurance ?", a: "Non. L'entreprise peut payer l'indemnité sur sa trésorerie. Le contrat permet de l'anticiper et de lisser la charge." },
+      { q: 'Le dirigeant est-il concerné ?', a: "Seulement s'il est salarié de l'entreprise. Pour sa propre retraite, d'autres solutions existent, comme le plan d'épargne retraite." },
     ],
-    simulator: 'homme-cle',
-    related: ['proteger/homme-cle', 'preparer/transmission', 'proteger/responsabilite-dirigeant'],
+    related: ['preparer/tresorerie-entreprise', 'preparer/contrat-de-capitalisation', 'preparer/per'],
   },
   {
     slug: 'transmission',
@@ -345,7 +313,7 @@ export const preparer: Offer[] = [
       { q: 'Une clause standard suffit-elle ?', a: "Elle convient aux situations simples. Dès qu'il y a une famille recomposée, un enfant fragile ou un patrimoine important, une rédaction sur mesure s'impose." },
     ],
     simulator: 'transmission',
-    related: ['preparer/assurance-vie', 'preparer/protection-des-associes', 'preparer/dependance'],
+    related: ['preparer/assurance-vie', 'preparer/dependance'],
   },
   {
     slug: 'dependance',
@@ -420,6 +388,6 @@ export const preparer: Offer[] = [
       { q: 'Dois-je transférer mes contrats au cabinet ?', a: "Non. Le bilan peut conclure que vos contrats actuels conviennent." },
     ],
     simulator: 'bilan-patrimonial',
-    related: ['preparer/assurance-vie', 'preparer/transmission', 'preparer/retraite-dirigeant'],
+    related: ['preparer/assurance-vie', 'preparer/transmission', 'preparer/per'],
   },
 ];

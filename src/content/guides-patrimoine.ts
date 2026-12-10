@@ -44,7 +44,7 @@ export const guidesPatrimoine: Guide[] = [
       "L'invalidité et le décès sont les risques les moins bien couverts.",
       'Comparez les définitions avant les tarifs.',
     ],
-    offers: ['proteger/prevoyance', 'proteger/homme-cle'],
+    offers: ['proteger/prevoyance'],
     simulator: 'prevoyance',
     faq: [
       { q: 'Les dividendes ouvrent-ils des droits ?', a: "Dans la plupart des cas, non. Une rémunération faible complétée par des dividendes se traduit par une protection sociale faible." },
@@ -94,7 +94,7 @@ export const guidesPatrimoine: Guide[] = [
       'Le capital se justifie par les comptes.',
       'Le contrat se révise quand l\'entreprise change de taille.',
     ],
-    offers: ['proteger/homme-cle', 'preparer/protection-des-associes'],
+    offers: ['proteger/prevoyance'],
     simulator: 'homme-cle',
     faq: [
       { q: 'La banque peut-elle l\'exiger ?', a: "Oui, fréquemment, en garantie d'un prêt professionnel important." },
@@ -225,8 +225,8 @@ export const guidesPatrimoine: Guide[] = [
         paragraphs: ["La différence se voit à trois moments."],
         list: [
           'À la souscription : le courtier compare plusieurs contrats, l\'agent propose ceux de sa compagnie',
-          "En cours de contrat : le courtier peut déplacer un contrat chez un autre assureur sans que vous changiez d'interlocuteur",
-          'Au sinistre : le courtier défend votre dossier auprès de l\'assureur',
+          "En cours de contrat : le courtier peut déplacer un contrat chez un autre assureur sans que vous changiez de cabinet",
+          'En cas de dommage : le courtier défend votre dossier auprès de l\'assureur',
         ],
       },
       {
@@ -245,61 +245,10 @@ export const guidesPatrimoine: Guide[] = [
       'Sa rémunération doit vous être indiquée.',
       'Son immatriculation se vérifie en quelques secondes.',
     ],
-    offers: ['proteger/assurance-btp', 'preparer/bilan-patrimonial'],
+    offers: ['proteger/decennale', 'preparer/bilan-patrimonial'],
     faq: [
       { q: 'Un courtier coûte-t-il plus cher ?', a: "Non, en règle générale : sa commission est comprise dans la cotisation, comme celle de tout autre distributeur." },
       { q: 'Un courtier travaille-t-il avec tous les assureurs ?', a: "Non. Il travaille avec ceux auprès desquels il a un accord, directement ou par l'intermédiaire d'un réseau." },
-    ],
-  },
-  {
-    slug: 'declarer-un-sinistre',
-    theme: 'Comprendre',
-    title: 'Sinistre : les bons réflexes dans les premières heures',
-    description:
-      "Que faire après un sinistre professionnel : délais de déclaration, preuves à conserver, erreurs à éviter et rôle du courtier.",
-    h1: 'Sinistre : les bons réflexes dans les premières heures',
-    summary: "Ce qu'il faut faire, ce qu'il ne faut pas faire, et dans quels délais.",
-    date: '2026-10-16',
-    sections: [
-      {
-        heading: 'Avant tout : limiter les dégâts',
-        paragraphs: ["Mettez les personnes en sécurité, coupez l'eau ou l'électricité, bâchez, déplacez ce qui peut l'être. Les mesures de sauvegarde sont attendues de l'assuré et prises en charge par le contrat."],
-      },
-      {
-        heading: 'Conserver les preuves',
-        paragraphs: ["Avant de nettoyer ou de réparer, constituez votre dossier."],
-        list: [
-          'Photos et vidéos, vues d\'ensemble et de détail',
-          'Factures, bons de livraison, inventaire des biens endommagés',
-          'Coordonnées des témoins et des tiers impliqués',
-          'Dépôt de plainte en cas de vol ou de vandalisme',
-        ],
-      },
-      {
-        heading: 'Déclarer dans les délais',
-        paragraphs: [
-          "Le contrat fixe un délai de déclaration, court : quelques jours ouvrés, encore moins en cas de vol. Prévenez votre courtier dès que possible, même si vous n'avez pas encore tous les éléments.",
-        ],
-      },
-      {
-        heading: 'Ce qu\'il ne faut pas faire',
-        paragraphs: ["Trois erreurs compliquent l'indemnisation."],
-        list: [
-          "Jeter les biens endommagés avant le passage de l'expert",
-          'Reconnaître sa responsabilité par écrit auprès d\'un tiers',
-          'Engager des réparations définitives sans accord de l\'assureur',
-        ],
-      },
-    ],
-    takeaways: [
-      'Sécuriser, photographier, déclarer : dans cet ordre.',
-      "Ne rien jeter avant l'expertise.",
-      'Appeler son courtier tout de suite.',
-    ],
-    offers: ['proteger/rc-pro-batiment', 'proteger/multirisque-professionnelle'],
-    faq: [
-      { q: 'Que fait le courtier pendant un sinistre ?', a: "Il vous aide à déclarer, suit l'expertise, vérifie l'application du contrat et intervient auprès de l'assureur en cas de désaccord." },
-      { q: 'Peut-on contester le rapport de l\'expert ?', a: "Oui. Vous pouvez demander une contre-expertise, dont les frais sont parfois pris en charge par le contrat." },
     ],
   },
 ];

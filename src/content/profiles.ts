@@ -14,11 +14,11 @@ export const profiles: Profile[] = [
       "Votre métier vous impose des assurances, vos clients en exigent d'autres, et votre revenu dépend de votre présence sur les chantiers. Voici ce qu'il faut regarder, dans l'ordre.",
     stakes: [
       { name: 'Être en règle', text: "Une attestation décennale à jour, qui mentionne toutes les activités que vous exercez réellement." },
-      { name: 'Tenir en cas de sinistre', text: "Un dommage chez un client, un engin volé ou un dépôt incendié ne doivent pas arrêter l'entreprise." },
+      { name: 'Tenir face aux imprévus', text: "Un dommage chez un client, un engin volé ou un dépôt incendié ne doivent pas arrêter l'entreprise." },
       { name: 'Protéger votre revenu', text: "Une blessure vous éloigne des chantiers : la prévoyance prend le relais de votre rémunération." },
       { name: 'Construire hors de l\'entreprise', text: "Une retraite et une épargne qui ne dépendent pas de la revente du fonds." },
     ],
-    offers: ['proteger/decennale', 'proteger/rc-pro-batiment', 'proteger/engins-de-chantier', 'proteger/prevoyance', 'financer/financement-materiel', 'preparer/retraite-dirigeant'],
+    offers: ['proteger/decennale', 'proteger/engins-de-chantier', 'proteger/prevoyance', 'financer/financement-materiel', 'preparer/per'],
     simulators: ['decennale', 'couverture-btp', 'prevoyance'],
     faq: [
       { q: 'Par quoi commencer quand on crée son entreprise ?', a: "Par la décennale et la responsabilité civile, indispensables pour signer un premier devis. Le reste se met en place au fil des premiers mois." },
@@ -42,7 +42,7 @@ export const profiles: Profile[] = [
       { name: 'Ne pas dépendre d\'une machine', text: "En pleine vendange, une panne se mesure en heures." },
       { name: 'Préparer la suite', text: "Transmettre le domaine sans obliger les enfants à s'endetter, ni léser ceux qui ne reprennent pas." },
     ],
-    offers: ['proteger/assurance-viticole', 'proteger/aleas-climatiques', 'proteger/stocks-de-vin', 'proteger/materiel-agricole', 'financer/immobilier-professionnel', 'preparer/protection-des-associes'],
+    offers: ['proteger/assurance-viticole', 'proteger/aleas-climatiques', 'proteger/assurance-agricole', 'financer/immobilier-professionnel'],
     simulators: ['recolte', 'couverture-exploitation', 'homme-cle'],
     faq: [
       { q: 'Travaillez-vous avec des assureurs spécialisés en viticulture ?', a: "Le cabinet consulte les compagnies du réseau qui assurent les exploitations viticoles, et compare leurs conditions sur votre domaine." },
@@ -66,7 +66,7 @@ export const profiles: Profile[] = [
       { name: 'Sécuriser la diversification', text: "Vente directe, gîte, photovoltaïque : chaque activité nouvelle doit être déclarée." },
       { name: 'Tenir en cas d\'accident', text: "Si vous êtes arrêté, il faut payer un remplaçant et faire vivre le foyer." },
     ],
-    offers: ['proteger/assurance-agricole', 'proteger/multirisque-exploitation', 'proteger/assurance-elevage', 'proteger/materiel-agricole', 'proteger/aleas-climatiques', 'proteger/prevoyance'],
+    offers: ['proteger/assurance-agricole', 'proteger/aleas-climatiques', 'proteger/prevoyance'],
     simulators: ['couverture-exploitation', 'perte-exploitation', 'prevoyance'],
     faq: [
       { q: 'Assurez-vous les sociétés agricoles ?', a: "Oui : GAEC, EARL et SCEA. Les contrats de l'exploitation sont souscrits par la société, la prévoyance par chaque associé." },
@@ -90,7 +90,7 @@ export const profiles: Profile[] = [
       { name: 'Votre revenu et votre retraite', text: "Votre protection sociale dépend de votre statut, et réserve des surprises." },
       { name: 'Votre patrimoine', text: "Distinguer ce qui appartient à l'entreprise de ce qui vous appartient, et organiser la transmission." },
     ],
-    offers: ['proteger/homme-cle', 'proteger/responsabilite-dirigeant', 'proteger/prevoyance', 'financer/credit-professionnel', 'preparer/retraite-dirigeant', 'preparer/tresorerie-entreprise'],
+    offers: ['proteger/prevoyance', 'proteger/responsabilite-dirigeant', 'financer/credit-professionnel', 'preparer/per', 'preparer/tresorerie-entreprise'],
     simulators: ['homme-cle', 'prevoyance', 'tresorerie', 'bilan-patrimonial'],
     faq: [
       { q: 'Mon statut change-t-il ma protection ?', a: "Beaucoup. Un gérant majoritaire et un président de société n'ont ni les mêmes cotisations ni les mêmes droits en cas d'arrêt ou à la retraite." },
@@ -114,7 +114,7 @@ export const profiles: Profile[] = [
       { name: 'Votre responsabilité', text: "Une erreur professionnelle peut coûter plus que votre chiffre d'affaires annuel." },
       { name: 'Votre retraite', text: "Elle sera sans doute faible : mieux vaut le savoir à quarante ans qu'à soixante." },
     ],
-    offers: ['proteger/prevoyance', 'proteger/mutuelle-sante', 'proteger/multirisque-professionnelle', 'proteger/protection-juridique', 'preparer/per', 'preparer/assurance-vie'],
+    offers: ['proteger/prevoyance', 'proteger/mutuelle-sante', 'proteger/protection-juridique', 'preparer/per', 'preparer/assurance-vie'],
     simulators: ['prevoyance', 'per', 'retraite'],
     faq: [
       { q: 'Les cotisations sont-elles déductibles ?', a: "Pour les travailleurs non salariés, les cotisations de prévoyance, de santé et de retraite peuvent l'être dans certaines limites." },

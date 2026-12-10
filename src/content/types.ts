@@ -21,6 +21,12 @@ export interface Offer {
   intro: string;
   /** Mention « obligatoire » pour les assurances imposées par la loi. */
   mandatory?: boolean;
+  /** Mise en avant dans le menu (plus grand, en tête de sa colonne). */
+  highlight?: boolean;
+  /** Titre de la section des garanties, quand celui de l'univers ne convient pas. */
+  coversTitle?: string;
+  /** Point à valider par le cabinet, affiché dans un encadré « À compléter » tant que la préversion le montre. */
+  todo?: string;
   audience: string[];
   covers: { name: string; text: string }[];
   /** Ce qu'il faut vérifier avant de signer. */

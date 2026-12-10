@@ -74,7 +74,7 @@ export function articleSchema(input: { title: string; description: string; path:
     datePublished: input.date,
     dateModified: input.date,
     mainEntityOfPage: absoluteUrl(input.path),
-    author: { '@type': 'Person', '@id': FOUNDER_ID, name: site.founder.name, url: absoluteUrl(`/cabinet/${site.founder.slug}`) },
+    author: { '@type': 'Person', '@id': FOUNDER_ID, name: site.founder.name, url: absoluteUrl('/cabinet/equipe') },
     publisher: { '@id': ORG_ID },
   };
 }

@@ -1,9 +1,9 @@
-import { Calculator, Phone, PhoneCall } from 'lucide-react';
+import { CalendarDays, Phone, PhoneCall } from 'lucide-react';
 import Link from 'next/link';
 import { actions } from '@/content/navigation';
 import { site } from '@/content/site';
 
-/** Barre fixe en bas d'écran sur mobile : appeler, être rappelé, simuler. Fond uni, sans flou : Firefox pour Android la fait sinon clignoter. */
+/** Barre fixe en bas d'écran sur mobile : appeler, être rappelé, prendre rendez-vous. Fond uni, sans flou : Firefox pour Android la fait sinon clignoter. */
 export function MobileActionBar() {
   const item = 'flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-2xl text-[0.7rem] font-semibold';
   return (
@@ -16,9 +16,9 @@ export function MobileActionBar() {
         <PhoneCall className="size-4.5" strokeWidth={1.8} aria-hidden="true" />
         Être rappelé
       </Link>
-      <Link href={actions.simulate.href} className={`${item} bg-ink text-white`}>
-        <Calculator className="size-4.5" strokeWidth={1.8} aria-hidden="true" />
-        Simuler
+      <Link href={actions.booking.href} className={`${item} bg-ink text-white`}>
+        <CalendarDays className="size-4.5" strokeWidth={1.8} aria-hidden="true" />
+        Rendez-vous
       </Link>
     </div>
   );

@@ -89,14 +89,14 @@ export const financer: Offer[] = [
       'Que se passe-t-il si vous voulez changer de matériel avant la fin ?',
     ],
     role:
-      "Nous comparons les solutions de financement de plusieurs établissements et, dans le même mouvement, l'assurance du matériel. Un seul interlocuteur pour les deux.",
+      "Nous comparons les solutions de financement de plusieurs établissements et, dans le même mouvement, l'assurance du matériel. Un seul cabinet pour les deux.",
     faq: [
       { q: 'Crédit ou crédit-bail : que choisir ?', a: "Le crédit convient au matériel que vous gardez longtemps. Le crédit-bail préserve la trésorerie et la capacité d'emprunt. Le choix dépend aussi de votre situation comptable et fiscale, à voir avec votre expert-comptable." },
       { q: "Peut-on financer du matériel d'occasion ?", a: "Oui, la plupart des établissements l'acceptent, avec une durée adaptée à l'âge du matériel." },
       { q: 'Faut-il un apport ?', a: "Pas toujours. Un premier loyer majoré ou un apport peut toutefois améliorer les conditions." },
     ],
     simulator: 'credit',
-    related: ['proteger/engins-de-chantier', 'proteger/materiel-agricole', 'financer/credit-professionnel'],
+    related: ['proteger/engins-de-chantier', 'proteger/assurance-agricole', 'financer/credit-professionnel'],
   },
   {
     slug: 'immobilier-professionnel',
@@ -134,7 +134,46 @@ export const financer: Offer[] = [
       { q: "Qu'est-ce que le crédit-bail immobilier ?", a: "Un organisme achète le bien et vous le loue, avec une option d'achat en fin de contrat. Il finance jusqu'à la totalité de l'opération, à un coût généralement supérieur." },
     ],
     simulator: 'credit',
-    related: ['proteger/dommages-ouvrage', 'proteger/multirisque-professionnelle', 'proteger/assurance-emprunteur'],
+    related: ['proteger/dommages-ouvrage', 'proteger/assurance-emprunteur'],
+  },
+  {
+    slug: 'compte-courant-associe',
+    universe: 'financer',
+    group: pro,
+    name: "Compte courant d'associé",
+    tagline: 'Financer sa société avec ses propres fonds',
+    title: "Compte courant d'associé : financer sa société et organiser son remboursement",
+    description:
+      "Compte courant d'associé : principe, rémunération, blocage, remboursement et place dans le patrimoine du dirigeant. Accompagnement à Chalon-sur-Saône.",
+    h1: "Compte courant d'associé",
+    intro:
+      "Un associé peut prêter de l'argent à sa société : c'est le compte courant d'associé. Souple et rapide, il complète un financement bancaire. Il doit pourtant être organisé, car il engage le patrimoine personnel de l'associé.",
+    audience: [
+      "Dirigeants qui financent un investissement ou un besoin de trésorerie de leur société",
+      'Associés qui veulent rassurer la banque en bloquant une partie des fonds',
+      "Chefs d'entreprise qui préparent une cession ou une transmission",
+    ],
+    covers: [
+      { name: "Un prêt de l'associé", text: "Les sommes restent la propriété de l'associé, qui pourra en demander le remboursement selon les conditions convenues." },
+      { name: 'Une rémunération possible', text: "Le compte peut produire des intérêts, déductibles pour la société dans une limite fixée chaque année par l'administration fiscale." },
+      { name: 'Une convention de blocage', text: "Bloquer les sommes pour une durée donnée renforce les fonds propres aux yeux de la banque." },
+      { name: 'Un actif à organiser', text: "Le compte courant fait partie de votre patrimoine : il se rembourse, se transmet ou se cède avec les parts." },
+    ],
+    checks: [
+      'Une convention écrite fixe-t-elle la rémunération et les conditions de remboursement ?',
+      'Le blocage demandé par la banque est-il compatible avec vos besoins personnels ?',
+      "Comment financer l'apport : épargne, prêt personnel, cession d'un actif ?",
+      "Quelle place donner au compte courant dans la transmission de l'entreprise ?",
+    ],
+    role:
+      "Nous regardons l'apport en compte courant à la lumière de votre patrimoine personnel : comment le financer, comment le protéger, et comment il se dénouera lors d'une cession ou d'une transmission.",
+    todo: "Le rôle exact du cabinet sur ce sujet, et son statut pour présenter un financement de l'apport.",
+    faq: [
+      { q: "Un compte courant d'associé est-il risqué ?", a: "Oui : si la société rencontre des difficultés, son remboursement n'est pas garanti. C'est une raison de ne pas y placer toute son épargne." },
+      { q: 'Peut-on se faire rembourser à tout moment ?', a: "En principe oui, sauf convention de blocage ou clause contraire. Un remboursement brutal peut toutefois mettre la société en difficulté." },
+      { q: 'Faut-il un écrit ?', a: "C'est vivement recommandé : une convention fixe la rémunération, la durée et les conditions de remboursement." },
+    ],
+    related: ['financer/credit-professionnel', 'preparer/tresorerie-entreprise', 'preparer/transmission'],
   },
   {
     slug: 'credit-immobilier',
