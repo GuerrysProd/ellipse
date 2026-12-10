@@ -44,7 +44,6 @@ export const legalPages: ContentPage[] = [
       {
         heading: 'Hébergement',
         list: [`Site : ${site.legal.host}`, `Base de données : ${site.legal.database}`],
-        todo: "Téléphone des deux hébergeurs, demandé par la loi, et région d'hébergement de la base de données (Union européenne) : à confirmer.",
       },
       { heading: 'Propriété intellectuelle', paragraphs: ["Les textes, outils et éléments graphiques du site sont la propriété du cabinet. Toute reproduction sans accord préalable est interdite."] },
       { heading: 'Crédits photographiques', paragraphs: [`Photographies issues de la banque d'images Unsplash : ${photoCredits.join(', ')}.`] },
@@ -74,7 +73,7 @@ export const legalPages: ContentPage[] = [
       },
       { heading: 'Finalités', list: ['Vous recontacter et répondre à votre demande', 'Préparer une étude ou un rendez-vous', "Mesurer la fréquentation du site et l'améliorer"] },
       { heading: 'Base légale', paragraphs: ["Les mesures précontractuelles prises à votre demande, votre consentement pour être recontacté et pour la mesure d'audience, et les obligations légales applicables aux intermédiaires en assurance."] },
-      { heading: 'Destinataires', paragraphs: ["Le cabinet et ses prestataires techniques, dont ses hébergeurs : Hostinger pour le site, Supabase pour la base de données. Si vous donnez suite à une étude, les assureurs consultés pour établir une proposition. Vos données ne sont ni cédées ni revendues."] },
+      { heading: 'Destinataires', paragraphs: ["Le cabinet et ses prestataires techniques, dont ses hébergeurs : Hostinger pour le site, Supabase pour la base de données, hébergée à Paris. Si vous donnez suite à une étude, les assureurs consultés pour établir une proposition. Vos données ne sont ni cédées ni revendues."] },
       { heading: 'Durée de conservation', todo: 'Durées à fixer par le cabinet : demandes sans suite, clients, documents contractuels.' },
       { heading: 'Vos droits', paragraphs: [`Vous pouvez accéder à vos données, les faire rectifier ou effacer, limiter leur traitement, vous y opposer et demander leur portabilité, en écrivant à ${site.email}. Vous pouvez aussi saisir la CNIL, www.cnil.fr.`] },
       { heading: 'Démarchage téléphonique', paragraphs: ["Le cabinet ne vous appelle que si vous l'avez demandé ou accepté. Vous pouvez retirer votre accord à tout moment."] },

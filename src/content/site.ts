@@ -44,9 +44,9 @@ export const site = {
     mediator: "La Médiation de l'Assurance, TSA 50110, 75441 Paris Cedex 09, www.mediation-assurance.org",
     // À COMPLÉTER : catégorie d'immatriculation à l'ORIAS pour l'intermédiation en crédit (univers « Financer »).
     creditStatus: '',
-    // Hébergeurs, d'après leurs conditions générales (décembre 2026). Aucun des deux n'y publie de numéro de téléphone.
-    host: 'Hostinger International Limited, 61 Lordou Vironos Street, 6023 Larnaca, Chypre (www.hostinger.fr)',
-    database: 'Supabase Pte. Ltd., 65 Chulia Street #38-02/03, OCBC Centre, Singapour 049513 (supabase.com)',
+    // Hébergeurs, d'après leurs conditions générales (décembre 2026). Aucun des deux n'y publie de numéro de téléphone. Base de données : région de Paris.
+    host: 'Hostinger International Limited, 61 Lordou Vironos Street, 6023 Larnaca, Chypre. Contact : https://www.hostinger.fr/contact',
+    database: 'Supabase Pte. Ltd., 65 Chulia Street #38-02/03, OCBC Centre, Singapour 049513 (supabase.com). Données hébergées à Paris, France',
     publisher: 'Yoann Janet',
   },
 
